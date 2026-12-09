@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atemkreis – Atemübungen, Meditation &amp; Einschlafen | Kostenlos</title>
+<meta name="description" content="Atemkreis für Android: geführte Atemübungen, Bodyscan, Progressive Muskelentspannung und Traumreisen. Kostenlos, ohne Konto, ohne Werbung, funktioniert offline. Deutsch &amp; Englisch.">
+<link rel="canonical" href="https://oleapps.github.io/Atemkreis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atemkreis – Atemübungen, Meditation &amp; Einschlafen">
+<meta property="og:description" content="Geführte Atemübungen, Bodyscan, PMR und Traumreisen für Android. Kostenlos, ohne Konto, ohne Werbung, offline nutzbar.">
+<meta property="og:url" content="https://oleapps.github.io/Atemkreis/">
+<meta name="color-scheme" content="light dark">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Atemkreis: Breathe & Sleep",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "description": "Geführte Atemübungen, Meditation, Bodyscan, Progressive Muskelentspannung und Traumreisen. Kostenlos, ohne Konto, offline nutzbar.",
+  "url": "https://oleapps.github.io/Atemkreis/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=de.ole.breathing",
+  "inLanguage": ["de", "en"],
+  "featureList": ["Sieben geführte Atemübungen, darunter 4-7-8-Atmung und Boxatmung", "Bodyscan und Progressive Muskelentspannung", "Atemmeditation und stille Meditation", "Zwei Traumreisen und Klänge zum Einschlafen", "Eigene Übungen bauen und teilen", "Deutsche Stimmen: Oles eigene Stimme oder App-Stimme", "Kein Konto, keine Werbung, funktioniert offline"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Organization", "name": "Ole Appworks" }
+}
+</script>
+<style>
+:root {
+  --bg: #F4F1EC;
+  --ink: #1E2B36;
+  --muted: #55656F;
+  --ring: #2C6288;
+  --core: #688DA6;
+  --line: #D6D2CB;
+  --btn-bg: #2C6288;
+  --btn-ink: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141B21;
+    --ink: #E8EEF2;
+    --muted: #A3B2BC;
+    --ring: #7FA7C4;
+    --core: #46718F;
+    --line: #2C3943;
+    --btn-bg: #7FA7C4;
+    --btn-ink: #0F161B;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; margin: 3.25rem 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--ring); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+
+.hero { text-align: center; padding: 3rem 0 1rem; }
+.circle { width: 11rem; height: 11rem; margin: 0 auto 1.5rem; display: block; }
+.circle .core { transform-box: fill-box; transform-origin: center; animation: breathe 8s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .circle .core { animation: none; } }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 32rem; margin: 0 auto 1.5rem; }
+.pills { list-style: none; margin: 0 0 1.75rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.pills li { background: var(--ring); color: var(--btn-ink); border-radius: 999px; padding: 0.3rem 0.95rem; font-size: 0.95rem; }
+.button { display: inline-block; background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; font-weight: 600; padding: 0.85rem 1.6rem; border-radius: 999px; }
+.button:hover { filter: brightness(1.08); }
+.small { color: var(--muted); font-size: 0.95rem; margin-top: 0.75rem; }
+
+.group p { color: var(--muted); margin: 0 0 0.5rem; }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; }
+
+.trust { border-left: 4px solid var(--ring); padding: 0.25rem 0 0.25rem 1.1rem; margin: 3.25rem 0 0; }
+.trust p { margin: 0 0 0.35rem; font-weight: 600; }
+.trust p:last-child { font-weight: 400; color: var(--muted); margin: 0.5rem 0 0; }
+
+details { border-bottom: 1px solid var(--line); padding: 0.85rem 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 0.6rem 0 0; color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: 7.5rem 1fr; margin: 0; border-top: 1px solid var(--line); }
+.facts dt, .facts dd { margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); padding-right: 1rem; }
+.steps { margin: 0; padding-left: 1.4rem; }
+.steps li { margin: 0 0 0.6rem; padding-left: 0.3rem; }
+.moments { margin: 0; }
+.moments dt { font-weight: 600; margin-top: 1rem; }
+.moments dd { margin: 0.15rem 0 0; color: var(--muted); }
+
+footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="hero">
+  <svg class="circle" viewBox="0 0 200 200" role="img" aria-label="Das Atemkreis-Zeichen: ein Ring mit einer Lücke oben und einem Kreis in der Mitte">
+    <circle cx="100" cy="100" r="84" fill="none" stroke="var(--ring)" stroke-width="10" stroke-linecap="round" stroke-dasharray="477.9 49.9" transform="rotate(-73 100 100)"/>
+    <circle class="core" cx="100" cy="100" r="46" fill="var(--core)"/>
+  </svg>
+  <h1>Atme. Entspanne. Schlafe ein.</h1>
+  <p class="lead">Atemkreis begleitet dich mit ruhiger Stimme durch Atemübungen, Meditation, Bodyscan, Progressive Muskelentspannung und Traumreisen. Auf Deutsch und Englisch, kostenlos und ohne Druck.</p>
+  <ul class="pills">
+    <li>Kein Konto</li>
+    <li>Keine Werbung</li>
+    <li>Funktioniert offline</li>
+  </ul>
+  <a class="button" href="https://play.google.com/store/apps/details?id=de.ole.breathing">Jetzt kostenlos im Play Store laden</a>
+  <p class="small">Für Android. Ein Tipp, und es geht los.</p>
+</section>
+
+<h2>Atemkreis auf einen Blick</h2>
+<dl class="facts">
+  <dt>App</dt><dd>Atemkreis: Breathe &amp; Sleep</dd>
+  <dt>Für</dt><dd>Android, im Google Play Store</dd>
+  <dt>Preis</dt><dd>Kostenlos</dd>
+  <dt>Sprachen</dt><dd>Deutsch und Englisch</dd>
+  <dt>Inhalt</dt><dd>Sieben Atemübungen, Atemmeditation, stille Meditation, Bodyscan, Progressive Muskelentspannung, zwei Traumreisen und Klänge</dd>
+  <dt>Ohne</dt><dd>Konto, Werbung und Druck. Funktioniert offline.</dd>
+  <dt>Von</dt><dd>Ole Appworks</dd>
+</dl>
+
+<h2>So einfach geht es</h2>
+<ol class="steps">
+  <li><strong>Übung wählen.</strong> Von einer Minute 4-7-8-Atmung bis zur Traumreise von etwa 20 Minuten.</li>
+  <li><strong>Starten.</strong> Die App führt dich mit Stimme, Atemgeräuschen und Klängen, oder nur mit dem Kreis.</li>
+  <li><strong>Dich führen lassen.</strong> Pausieren und weitermachen kannst du jederzeit, auch bei gesperrtem Bildschirm.</li>
+</ol>
+
+<h2>Für jeden Moment</h2>
+<dl class="moments">
+  <dt>Abends im Bett</dt>
+  <dd>Eine Traumreise, ein ruhiger Klang oder die 4-7-8-Atmung begleiten dich in den Abend.</dd>
+  <dt>Zwischendurch</dt>
+  <dd>Ein bis zwei Minuten Boxatmung oder 4-7-8 passen in jede Pause.</dd>
+  <dt>Wenn du dir Zeit nimmst</dt>
+  <dd>Bodyscan, Progressive Muskelentspannung oder Atemmeditation, von 5 bis 15 Minuten und länger.</dd>
+  <dt>Wenn du es selbst bestimmen willst</dt>
+  <dd>Baue eigene Übungen, lege bis zu drei hintereinander und teile sie mit anderen.</dd>
+</dl>
+
+<h2>Die Übungen</h2>
+
+<section class="group">
+  <h3>Atmen</h3>
+  <p>Mit Stimme, Atemgeräuschen und Tönen geführt, oder nur mit dem Kreis.</p>
+  <ul class="list">
+    <li><span>4-7-8-Atmung</span><span>ca. 1 Min.</span></li>
+    <li><span>Boxatmung</span><span>ca. 2 Min.</span></li>
+    <li><span>Wechselatmung</span><span>ca. 3 Min.</span></li>
+    <li><span>Doppeltes Einatmen</span><span>ca. 3 Min.</span></li>
+    <li><span>Resonanzatmung</span><span>ca. 5 Min.</span></li>
+    <li><span>Verbundene Atmung</span><span>ca. 8 Min.</span></li>
+    <li><span>Intensive Atemtechnik</span><span>ca. 9 Min.</span></li>
+  </ul>
+  <p style="margin-top:0.75rem">Eigene Übungen bauen: Atemzüge, Haltezeiten, Runden und Tempo stellst du selbst ein. Die intensiven Techniken immer sitzend oder liegend üben, nie im Wasser.</p>
+</section>
+
+<section class="group">
+  <h3>Entspannen und Meditieren</h3>
+  <p>Ruhig geführt, im Liegen oder Sitzen.</p>
+  <ul class="list">
+    <li><span>Bodyscan, von den Füßen bis zum Kopf</span><span>ca. 14 Min.</span></li>
+    <li><span>Progressive Muskelentspannung</span><span>ca. 10 Min.</span></li>
+    <li><span>Atemmeditation</span><span>5, 10 oder 15 Min.</span></li>
+    <li><span>Stille Meditation mit Klangschale</span><span>nach Wunsch</span></li>
+  </ul>
+</section>
+
+<section class="group">
+  <h3>Für den Abend</h3>
+  <p>Zwei Traumreisen und Klänge ohne Übung.</p>
+  <ul class="list">
+    <li><span>Traumreise „Ein Ort am Meer“</span><span>ca. 20 Min.</span></li>
+    <li><span>Traumreise „Hütte im Wald“</span><span>ca. 20 Min.</span></li>
+    <li><span>Klänge wie Regen, Feuer, Waldbach und Meer</span><span>15, 30, 60 Min. oder unbegrenzt</span></li>
+  </ul>
+  <p style="margin-top:0.75rem">Abfolgen: Du kannst bis zu drei Übungen hintereinander legen, zum Beispiel 4-7-8, dann Bodyscan, dann eine Traumreise. Die App läuft auch bei gesperrtem Bildschirm weiter.</p>
+</section>
+
+<div class="trust">
+  <p>Kein Konto. Keine Werbung. Keine Serien, kein Druck.</p>
+  <p>Alles, was die App heute kann, bleibt kostenlos.</p>
+  <p>Deine Übungen und dein Atemtagebuch bleiben auf deinem Handy.</p>
+</div>
+
+<h2>Deine Stimme, deine Wahl</h2>
+<p>Die Übungen habe ich selbst eingesprochen. Auf Deutsch kannst du zwischen zwei Stimmen wählen: meiner eigenen und der App-Stimme. Auf Englisch gibt es die App-Stimme und die Atemübungen mit meiner Stimme, weitere englische Aufnahmen folgen nach und nach.</p>
+<p>Du möchtest keine Stimme? Dann läuft die Übung auch nur mit Atemgeräuschen, Tönen oder dem Kreis.</p>
+
+<h2>Über Atemkreis</h2>
+<p>Atemkreis ist ein Herzensprojekt von Ole Appworks. Ich wollte die App haben, die ich mir selbst immer gewünscht habe: ruhig, übersichtlich und mit viel Führung. Darin stecken rund 600 Stunden Arbeit.</p>
+<p>Atemgeräusche, Klangzeichen und die Übungen habe ich selbst aufgenommen und eingesprochen. Ich habe KI als Werkzeug benutzt, um diese App ins Leben zu rufen. Wie sie aussieht, was sie sagt und wie sie sich anfühlt, habe ich entschieden.</p>
+
+<h2>Videos</h2>
+<p>Der Trailer zeigt in gut einer Minute, wie Atemkreis aussieht und klingt:</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=FvGvA1GeY80">Trailer auf Deutsch (1:05)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=LJFhqJDh9Uc">Trailer in English (1:11)</a></li>
+</ul>
+
+<h2>Häufige Fragen</h2>
+<details>
+  <summary>Ist Atemkreis kostenlos?</summary>
+  <p>Ja. Alles, was die App heute kann, bleibt kostenlos.</p>
+</details>
+<details>
+  <summary>Brauche ich ein Konto?</summary>
+  <p>Nein. Du installierst die App und legst los.</p>
+</details>
+<details>
+  <summary>Gibt es Werbung?</summary>
+  <p>Nein.</p>
+</details>
+<details>
+  <summary>Gibt es Atemkreis auf Deutsch?</summary>
+  <p>Ja, auf Deutsch und auf Englisch.</p>
+</details>
+<details>
+  <summary>Welche Stimmen gibt es?</summary>
+  <p>Auf Deutsch zwei: die Stimme von Ole, dem Entwickler, und die App-Stimme. Auf Englisch die App-Stimme und die Atemübungen mit Oles Stimme, weitere Aufnahmen folgen. Du kannst auch ganz ohne Stimme üben.</p>
+</details>
+<details>
+  <summary>Was ist die 4-7-8-Atmung?</summary>
+  <p>Du atmest 4 Sekunden ein, hältst 7 Sekunden und atmest 8 Sekunden aus. Atemkreis führt dich Schritt für Schritt, die kurze Fassung dauert etwa eine Minute. Wenn dir das Halten zu lang ist, kannst du die Zeiten anpassen.</p>
+</details>
+<details>
+  <summary>Wie lange dauert eine Übung?</summary>
+  <p>Von etwa einer Minute (4-7-8) bis etwa 20 Minuten (die Traumreisen). Klänge laufen 15, 30 oder 60 Minuten, oder unbegrenzt.</p>
+</details>
+<details>
+  <summary>Was sind Bodyscan und Progressive Muskelentspannung?</summary>
+  <p>Beim Bodyscan wirst du in etwa 14 Minuten von den Füßen bis zum Kopf durch deinen Körper geführt. Bei der Progressiven Muskelentspannung nach Edmund Jacobson spannst du in etwa 10 Minuten eine Muskelgruppe nach der anderen an und lässt wieder los.</p>
+</details>
+<details>
+  <summary>Kann ich mit Atemkreis einschlafen?</summary>
+  <p>Atemkreis begleitet dich abends mit ruhigen Übungen, zwei Traumreisen und Klängen, die du 15, 30 oder 60 Minuten laufen lassen kannst, oder unbegrenzt. Wie gut du damit einschläfst, ist bei jedem anders. Versprechen kann das keine App.</p>
+</details>
+<details>
+  <summary>Kann ich eigene Übungen bauen?</summary>
+  <p>Ja. Du stellst Atemzüge, Haltezeiten, Runden und Tempo selbst ein und kannst deine Übungen mit anderen teilen.</p>
+</details>
+<details>
+  <summary>Läuft die App bei gesperrtem Bildschirm weiter?</summary>
+  <p>Ja. Du kannst über die Benachrichtigung oder die Taste an deinem Kopfhörer pausieren und weitermachen.</p>
+</details>
+<details>
+  <summary>Ist Atemkreis ein Medizinprodukt?</summary>
+  <p>Nein. Atemkreis dient nicht der Diagnose oder Behandlung von Krankheiten und ersetzt keine ärztliche Beratung. Die intensiven Atemtechniken übst du sitzend oder liegend, nie im Wasser und nie beim Autofahren. Alle Sicherheitshinweise siehst du in der App, bevor eine Übung startet.</p>
+</details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://play.google.com/store/apps/details?id=de.ole.breathing">Atemkreis im Play Store</a></li>
+      <li><a href="https://www.instagram.com/atemkreisapp/">Instagram @atemkreisapp</a></li>
+      <li><a href="https://oleapps.github.io/Atemkreis/datenschutz/">Datenschutz</a></li>
+      <li><a href="mailto:support.oleappworks@gmx.de">Kontakt</a></li>
+    </ul>
+    <p>Atemkreis ist ein Projekt von Ole Appworks und kein Medizinprodukt.</p>
+  </div>
+</footer>
+</body>
+</html>
