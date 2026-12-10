@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atemkreis – Breathing Exercises, Meditation &amp; Sleep | Free</title>
+<meta name="description" content="Atemkreis for Android: guided breathing exercises, body scan, Progressive Muscle Relaxation and dream journeys. Free, no account, no ads, works offline.">
+<link rel="canonical" href="https://oleapps.github.io/Atemkreis/en/">
+<link rel="alternate" hreflang="de" href="https://oleapps.github.io/Atemkreis/">
+<link rel="alternate" hreflang="en" href="https://oleapps.github.io/Atemkreis/en/">
+<link rel="alternate" hreflang="x-default" href="https://oleapps.github.io/Atemkreis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atemkreis – Breathing Exercises, Meditation &amp; Sleep">
+<meta property="og:description" content="Guided breathing exercises, body scan, PMR and dream journeys for Android. Free, no account, no ads, works offline.">
+<meta property="og:url" content="https://oleapps.github.io/Atemkreis/en/">
+<meta name="color-scheme" content="light dark">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Atemkreis: Breathe & Sleep",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "description": "Guided breathing exercises, meditation, body scan, Progressive Muscle Relaxation and dream journeys. Free, no account, works offline.",
+  "url": "https://oleapps.github.io/Atemkreis/en/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=de.ole.breathing",
+  "inLanguage": ["en", "de"],
+  "featureList": ["Seven guided breathing exercises, including 4-7-8 Breathing and Box Breathing", "Body Scan and Progressive Muscle Relaxation", "Breath meditation and silent meditation", "Two dream journeys and sounds for sleep", "Build and share your own exercises", "No account, no ads, works offline"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Organization", "name": "Ole Appworks" }
+}
+</script>
+<style>
+:root {
+  --bg: #F4F1EC;
+  --ink: #1E2B36;
+  --muted: #55656F;
+  --ring: #2C6288;
+  --core: #688DA6;
+  --line: #D6D2CB;
+  --btn-bg: #2C6288;
+  --btn-ink: #FFFFFF;
+  --blue: #2A6188; --teal: #1A8590; --green: #4F7557; --violet: #7B6AA3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141B21;
+    --ink: #E8EEF2;
+    --muted: #A3B2BC;
+    --ring: #7FA7C4;
+    --core: #46718F;
+    --line: #2C3943;
+    --btn-bg: #7FA7C4;
+    --btn-ink: #0F161B;
+    --blue: #7FA7C4; --teal: #6CC3CB; --green: #93BB9A; --violet: #B3A5D6;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 0.6rem; }
+h2 { font-size: 1.6rem; margin: 3.25rem 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--ring); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+
+.hero { text-align: center; padding: 1.25rem 0 0.5rem; }
+.circle { width: 6.5rem; height: 6.5rem; margin: 0 auto 0.75rem; display: block; }
+.circle .core { transform-box: fill-box; transform-origin: center; animation: breathe 8s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .circle .core { animation: none; } }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 32rem; margin: 0 auto 1.25rem; }
+.pills { list-style: none; margin: 1.25rem 0 0.75rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.pills li { background: var(--ring); color: var(--btn-ink); border-radius: 999px; padding: 0.3rem 0.95rem; font-size: 0.95rem; }
+.button { display: inline-block; background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; font-weight: 600; padding: 0.85rem 1.6rem; border-radius: 999px; }
+.button:hover { filter: brightness(1.08); }
+.small { color: var(--muted); font-size: 0.95rem; margin-top: 0.75rem; }
+
+.group p { color: var(--muted); margin: 0 0 0.5rem; }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; }
+
+.trust { border-left: 4px solid var(--ring); padding: 0.25rem 0 0.25rem 1.1rem; margin: 3.25rem 0 0; }
+.trust p { margin: 0 0 0.35rem; font-weight: 600; }
+.trust p:last-child { font-weight: 400; color: var(--muted); margin: 0.5rem 0 0; }
+
+details { border-bottom: 1px solid var(--line); padding: 0.85rem 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 0.6rem 0 0; color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: 7.5rem 1fr; margin: 0; border-top: 1px solid var(--line); }
+.facts dt, .facts dd { margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); padding-right: 1rem; }
+.steps { margin: 0; padding-left: 1.4rem; }
+.steps li { margin: 0 0 0.6rem; padding-left: 0.3rem; }
+.moments { margin: 0; }
+.moments dt { font-weight: 600; margin-top: 1rem; }
+.moments dd { margin: 0.15rem 0 0; color: var(--muted); }
+
+body { padding-bottom: 5rem; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; text-align: center; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); transition: transform 0.25s; }
+.bar.hide { transform: translateY(110%); visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+.list li { border-left: 4px solid var(--c, var(--line)); padding-left: 0.8rem; }
+.c-blue { --c: var(--blue); } .c-teal { --c: var(--teal); } .c-green { --c: var(--green); } .c-violet { --c: var(--violet); }
+.list a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<p style="text-align:right;margin:0.75rem 0 0"><a href="https://oleapps.github.io/Atemkreis/" hreflang="de" lang="de">Deutsch</a></p>
+
+<section class="hero">
+  <svg class="circle" viewBox="0 0 200 200" role="img" aria-label="The Atemkreis symbol: a ring with a gap at the top and a circle in the middle">
+    <circle cx="100" cy="100" r="84" fill="none" stroke="var(--ring)" stroke-width="10" stroke-linecap="round" stroke-dasharray="477.9 49.9" transform="rotate(-73 100 100)"/>
+    <circle class="core" cx="100" cy="100" r="46" fill="var(--core)"/>
+  </svg>
+  <h1>Breathe. Relax. Fall asleep.</h1>
+  <p class="lead">Guided breathing exercises, meditation, body scan and dream journeys for Android. Free, in English and German.</p>
+  <a class="button" id="hero-button" href="https://play.google.com/store/apps/details?id=de.ole.breathing">Get it free on Google Play</a>
+  <ul class="pills">
+    <li>No account</li>
+    <li>No ads</li>
+    <li>Works offline</li>
+  </ul>
+  <p class="small">For Android. One tap and you start.</p>
+</section>
+
+<h2>Atemkreis at a glance</h2>
+<dl class="facts">
+  <dt>App</dt><dd>Atemkreis: Breathe &amp; Sleep</dd>
+  <dt>For</dt><dd>Android, on Google Play</dd>
+  <dt>Price</dt><dd>Free</dd>
+  <dt>Languages</dt><dd>English and German</dd>
+  <dt>Inside</dt><dd>Seven breathing exercises, breath meditation, silent meditation, body scan, Progressive Muscle Relaxation, two dream journeys and sounds</dd>
+  <dt>Without</dt><dd>Account, ads and pressure. Works offline.</dd>
+  <dt>By</dt><dd>Ole Appworks</dd>
+</dl>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Pick an exercise.</strong> From one minute of 4-7-8 Breathing to a dream journey of about 20 minutes.</li>
+  <li><strong>Start.</strong> The app guides you with voice, breath sounds and tones, or just the circle.</li>
+  <li><strong>Let yourself be guided.</strong> You can pause and resume at any time, even with the screen locked.</li>
+</ol>
+
+<h2>For every moment</h2>
+<dl class="moments">
+  <dt>In bed in the evening</dt>
+  <dd>A dream journey, a calm sound or 4-7-8 Breathing keeps you company into the evening.</dd>
+  <dt>In between</dt>
+  <dd>One or two minutes of Box Breathing or 4-7-8 fit into any break.</dd>
+  <dt>When you take time</dt>
+  <dd>Body Scan, Progressive Muscle Relaxation or Breath Meditation, from 5 to 15 minutes and longer.</dd>
+  <dt>When you want to decide yourself</dt>
+  <dd>Build your own exercises, chain up to three in a row and share them with others.</dd>
+</dl>
+
+<h2>The exercises</h2>
+
+<section class="group">
+  <h3>Breathing</h3>
+  <p>Guided with voice, breath sounds and tones, or just the circle.</p>
+  <ul class="list">
+    <li class="c-blue"><span><a href="https://oleapps.github.io/Atemkreis/en/4-7-8-breathing/">4-7-8 Breathing</a></span><span>about 1 min</span></li>
+    <li class="c-blue"><span><a href="https://oleapps.github.io/Atemkreis/en/box-breathing/">Box Breathing</a></span><span>about 2 min</span></li>
+    <li class="c-blue"><span><a href="https://oleapps.github.io/Atemkreis/en/alternate-nostril-breathing/">Alternate Nostril Breathing</a></span><span>about 3 min</span></li>
+    <li class="c-blue"><span><a href="https://oleapps.github.io/Atemkreis/en/double-inhale/">Double Inhale</a></span><span>about 3 min</span></li>
+    <li class="c-blue"><span><a href="https://oleapps.github.io/Atemkreis/en/resonance-breathing/">Resonance Breathing</a></span><span>about 5 min</span></li>
+    <li class="c-teal"><span><a href="https://oleapps.github.io/Atemkreis/en/connected-breathing/">Connected Breathing</a></span><span>about 9 min</span></li>
+    <li class="c-teal"><span><a href="https://oleapps.github.io/Atemkreis/en/intensive-breathwork/">Intensive Breathwork</a></span><span>about 9 min</span></li>
+  </ul>
+  <p style="margin-top:0.75rem">Build your own: breaths, hold times, rounds and tempo are yours to set. Do the intensive techniques only sitting or lying down, never in or near water.</p>
+</section>
+
+<section class="group">
+  <h3>Relax and meditate</h3>
+  <p>Calmly guided, lying down or sitting.</p>
+  <ul class="list">
+    <li class="c-violet"><span><a href="https://oleapps.github.io/Atemkreis/en/body-scan/">Body Scan, from your feet to your head</a></span><span>about 14 min</span></li>
+    <li class="c-violet"><span><a href="https://oleapps.github.io/Atemkreis/en/progressive-muscle-relaxation/">Progressive Muscle Relaxation</a></span><span>about 10 min</span></li>
+    <li class="c-green"><span><a href="https://oleapps.github.io/Atemkreis/en/breath-meditation/">Breath Meditation</a></span><span>5, 10 or 15 min</span></li>
+    <li class="c-green"><span><a href="https://oleapps.github.io/Atemkreis/en/silent-meditation/">Silent Meditation with a singing bowl</a></span><span>about 10 min</span></li>
+  </ul>
+</section>
+
+<section class="group">
+  <h3>For the evening</h3>
+  <p>Two dream journeys and sounds without an exercise. <a href="https://oleapps.github.io/Atemkreis/en/sleep/">More on falling asleep with Atemkreis</a></p>
+  <ul class="list">
+    <li class="c-violet"><span><a href="https://oleapps.github.io/Atemkreis/en/a-place-by-the-sea/">Dream journey “A Place by the Sea”</a></span><span>about 20 min</span></li>
+    <li class="c-violet"><span><a href="https://oleapps.github.io/Atemkreis/en/a-forest-cabin/">Dream journey “A Forest Cabin”</a></span><span>about 20 min</span></li>
+    <li class="c-violet"><span><a href="https://oleapps.github.io/Atemkreis/en/sleep-sounds/">Sounds like rain, fire, forest stream and sea</a></span><span>15, 30, 60 min or unlimited</span></li>
+  </ul>
+  <p style="margin-top:0.75rem">Sequences: chain up to three exercises in a row, for example 4-7-8, then Body Scan, then a dream journey. The app keeps going with the screen locked.</p>
+</section>
+
+<div class="trust">
+  <p>No account. No ads. No streaks, no pressure.</p>
+  <p>Everything the app does today stays free.</p>
+  <p>Your exercises and your breath journal stay on your phone.</p>
+</div>
+
+<h2>Your voice, your choice</h2>
+<p>I recorded the exercises myself. In German you can choose between two voices: my own and the app voice. In English there is the app voice and the breathing exercises with my own voice, more English recordings will follow.</p>
+<p>You do not want a voice? Then the exercise also works with just breath sounds, tones or the circle.</p>
+
+<h2>About Atemkreis</h2>
+<p>Atemkreis is a passion project by Ole Appworks. I wanted the app I always wished I had: calm, clear and with plenty of guidance. It holds about 600 hours of work.</p>
+<p>I recorded the breath sounds, the tones and the exercises myself. I used AI as a tool to bring this app to life. How it looks, what it says and how it feels, I decided myself.</p>
+
+<h2>Videos</h2>
+<p>The trailer shows in just over a minute how Atemkreis looks and sounds:</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=LJFhqJDh9Uc">Trailer in English (1:11)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=FvGvA1GeY80">Trailer auf Deutsch (1:05)</a></li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details>
+  <summary>Is Atemkreis free?</summary>
+  <p>Yes. Everything the app does today stays free.</p>
+</details>
+<details>
+  <summary>Do I need an account?</summary>
+  <p>No. You install the app and start.</p>
+</details>
+<details>
+  <summary>Are there ads?</summary>
+  <p>No.</p>
+</details>
+<details>
+  <summary>Is Atemkreis available in English?</summary>
+  <p>Yes, in English and in German.</p>
+</details>
+<details>
+  <summary>Which voices are there?</summary>
+  <p>In German there are two: Ole’s own voice, the developer, and the app voice. In English there is the app voice, and the breathing exercises with Ole’s voice, with more recordings to follow. You can also practise without any voice.</p>
+</details>
+<details>
+  <summary>What is 4-7-8 Breathing?</summary>
+  <p>You breathe in for 4 seconds, hold for 7 and breathe out for 8. Atemkreis guides you step by step, and the short version takes about a minute. If holding feels too long, you can adjust the times.</p>
+</details>
+<details>
+  <summary>How long does an exercise take?</summary>
+  <p>From about one minute (4-7-8) to about 20 minutes (the dream journeys). Sounds play for 15, 30 or 60 minutes, or unlimited.</p>
+</details>
+<details>
+  <summary>What are Body Scan and Progressive Muscle Relaxation?</summary>
+  <p>In the Body Scan you are guided through your body from your feet to your head in about 14 minutes. In Progressive Muscle Relaxation, after Edmund Jacobson, you tense one muscle group after another for about 10 minutes and then let go.</p>
+</details>
+<details>
+  <summary>Can I fall asleep with Atemkreis?</summary>
+  <p>Atemkreis keeps you company in the evening with calm exercises, two dream journeys and sounds that you can let play for 15, 30 or 60 minutes, or unlimited. How well you fall asleep with it is different for everyone. No app can promise that.</p>
+</details>
+<details>
+  <summary>Can I build my own exercises?</summary>
+  <p>Yes. You set breaths, hold times, rounds and tempo yourself and can share your exercises with others.</p>
+</details>
+<details>
+  <summary>Does the app keep going with the screen locked?</summary>
+  <p>Yes. You can pause and resume from the notification or with your headphone button.</p>
+</details>
+<details>
+  <summary>Is Atemkreis a medical device?</summary>
+  <p>No. Atemkreis does not diagnose, treat, cure or prevent any medical condition and does not replace medical advice. Practise the intensive breathing techniques sitting or lying down, never in or near water and never while driving. All safety notes are shown in the app before you start an exercise.</p>
+</details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://play.google.com/store/apps/details?id=de.ole.breathing">Atemkreis on Google Play</a></li>
+      <li><a href="https://www.instagram.com/atemkreisapp/">Instagram @atemkreisapp</a></li>
+      <li><a href="https://oleapps.github.io/Atemkreis/datenschutz/">Privacy policy (German)</a></li>
+      <li><a href="mailto:support.oleappworks@gmx.de">Contact</a></li>
+      <li><a href="https://oleapps.github.io/Atemkreis/" hreflang="de" lang="de">Deutsch</a></li>
+    </ul>
+    <p>Atemkreis is a project by Ole Appworks and not a medical device.</p>
+  </div>
+</footer>
+<div class="bar" id="bar"><a class="button" href="https://play.google.com/store/apps/details?id=de.ole.breathing">Get it free on Google Play</a></div>
+<script>
+(function () {
+  var bar = document.getElementById("bar"), hero = document.getElementById("hero-button");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (e) { bar.classList.toggle("hide", e[0].isIntersecting); }).observe(hero);
+})();
+</script>
+</body>
+</html>
