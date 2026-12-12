@@ -1,0 +1,73 @@
+# Atemkreis
+
+> Atemkreis (Android-App, Titel im Play Store „Atemkreis: Meditation & Atmen“) ist eine kostenlose App für geführte Atemübungen, Meditation, Bodyscan, Progressive Muskelentspannung, Traumreisen und Klänge. Ohne Konto, ohne Werbung, offline nutzbar, auf Deutsch und Englisch. Entwickelt von Ole Appworks.
+>
+> Atemkreis (Android app, Play Store title "Atemkreis: Breathe & Meditate") is a free app for guided breathing exercises, meditation, body scan, progressive muscle relaxation, dream journeys and sounds. No account, no ads, works offline, in English and German. Built by Ole Appworks.
+
+Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site: https://oleapps.github.io/Atemkreis/, die englische unter / English site: https://oleapps.github.io/Atemkreis/en/.
+
+## Fakten / Facts
+
+- Plattform, Preis / Platform, price: Android (Google Play), kostenlos / free. Alles, was die App heute kann, bleibt kostenlos. / Everything the app does today stays free.
+- Ohne Konto, ohne Werbung, ohne Serien und Druck; funktioniert offline; Übungen und Atemtagebuch bleiben auf dem Gerät. / No account, no ads, no streaks or pressure; works offline; exercises and breath journal stay on the device.
+- Inhalt / Content: sieben Atemübungen, Atemmeditation, stille Meditation, Bodyscan, Progressive Muskelentspannung, zwei Traumreisen, Klänge. / Seven breathing exercises, breath meditation, silent meditation, body scan, progressive muscle relaxation, two dream journeys, sounds.
+- Funktionen / Features: Übungen anpassen (Atemzüge, Zeiten, Runden), Übungsfolgen mit bis zu drei Übungen, Atemtagebuch, Erinnerungen („Momente“), Teilen von Übungen, läuft bei gesperrtem Bildschirm weiter. / Adjustable exercises (breaths, timing, rounds), sequences of up to three exercises, breath journal, reminders ("Momente"), sharing of exercises, keeps playing with the screen locked.
+- Stimmen / Voices: Deutsch: Oles eigene Stimme oder App-Stimme. Englisch: App-Stimme und die Atemübungen mit Oles Stimme, weitere Aufnahmen folgen. / German: Ole's own voice or the app voice. English: app voice and the breathing exercises with Ole's voice, more recordings to follow.
+- Sicherheit / Safety: Atemkreis ist kein Medizinprodukt, stellt keine Diagnosen und ersetzt keine ärztliche Beratung. Die intensiven Atemübungen zeigen vor dem Start Sicherheitshinweise. / Atemkreis is not a medical device, makes no diagnoses and does not replace medical advice. The intensive breathing exercises show safety notes before they start.
+- Transparenz / Transparency: Entwickelt mit KI als Werkzeug; Gestaltung, Texte und Aufnahmen verantwortet Ole Appworks. / Built with AI as a tool; design, texts and recordings are the responsibility of Ole Appworks.
+
+## Deutsch: App und Übersicht
+
+- [Startseite](https://oleapps.github.io/Atemkreis/): Überblick über App, Übungen, Stimmen und häufige Fragen
+- [Atemkreis im Google Play Store](https://play.google.com/store/apps/details?id=de.ole.breathing): Download der App
+- [Datenschutzerklärung](https://oleapps.github.io/Atemkreis/datenschutz/): Welche Daten entstehen und wo sie liegen (nur auf Deutsch)
+
+## Deutsch: Übungen
+
+- [4-7-8-Atmung](https://oleapps.github.io/Atemkreis/4-7-8-atmung/): 4 Sekunden ein, 7 halten, 8 aus; Voreinstellung 4 Atemzüge, etwa 1 Minute
+- [Boxatmung](https://oleapps.github.io/Atemkreis/boxatmung/): vier gleich lange Phasen (je 4 Sekunden), 8 Atemzüge, etwa 2 Minuten
+- [Wechselatmung](https://oleapps.github.io/Atemkreis/wechselatmung/): abwechselnd durch das linke und das rechte Nasenloch
+- [Doppeltes Einatmen (physiologischer Seufzer)](https://oleapps.github.io/Atemkreis/doppeltes-einatmen/): 3 Sekunden ein, 1 nachatmen, 6 aus, etwa 3 Minuten
+- [Resonanzatmung](https://oleapps.github.io/Atemkreis/resonanzatmung/): 5 Sekunden ein, 5 aus (6 Atemzüge pro Minute), etwa 5 Minuten
+- [Verbundene Atmung](https://oleapps.github.io/Atemkreis/verbundene-atmung/): ein und aus ohne Pause, intensive Übung, etwa 9 Minuten, Sicherheitshinweise
+- [Intensive Atemtechnik](https://oleapps.github.io/Atemkreis/intensive-atemtechnik/): 30 Atemzüge, dann Atemhalt, 3 Runden, etwa 9 Minuten, Ablauf und Sicherheitshinweise
+- [Bodyscan](https://oleapps.github.io/Atemkreis/bodyscan/): geführte Reise durch den Körper von den Füßen bis zum Kopf, etwa 14 Minuten
+- [Progressive Muskelentspannung (PMR)](https://oleapps.github.io/Atemkreis/progressive-muskelentspannung/): Anspannen und Loslassen nach Edmund Jacobson, etwa 10 Minuten
+- [Atemmeditation](https://oleapps.github.io/Atemkreis/atemmeditation/): geführt, 5, 10 oder 15 Minuten
+- [Stille Meditation](https://oleapps.github.io/Atemkreis/stille-meditation/): Stille mit Klangschale, etwa 10 Minuten
+- [Traumreise „Ein Ort am Meer“](https://oleapps.github.io/Atemkreis/traumreise-ein-ort-am-meer/): etwa 20 Minuten, zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
+- [Traumreise „Eine Hütte im Wald“](https://oleapps.github.io/Atemkreis/traumreise-huette-im-wald/): etwa 20 Minuten, zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
+- [Einschlafen mit Atemkreis](https://oleapps.github.io/Atemkreis/einschlafen/): Übersicht der Übungen, Traumreisen und Klänge für den Abend
+- [Klänge zum Einschlafen](https://oleapps.github.io/Atemkreis/klaenge/): Regen, Feuer, Waldbach, Meer und mehr, 15, 30, 60 Minuten oder unbegrenzt
+
+## English: App and overview
+
+- [Home page](https://oleapps.github.io/Atemkreis/en/): Overview of the app, exercises, voices and frequently asked questions
+- [Atemkreis on Google Play](https://play.google.com/store/apps/details?id=de.ole.breathing): Download the app
+- [Privacy policy (German)](https://oleapps.github.io/Atemkreis/datenschutz/): Which data arises and where it is stored (German only)
+
+## English: Exercises
+
+- [4-7-8 Breathing](https://oleapps.github.io/Atemkreis/en/4-7-8-breathing/): in for 4 seconds, hold for 7, out for 8; preset 4 breaths, about 1 minute
+- [Box Breathing](https://oleapps.github.io/Atemkreis/en/box-breathing/): four equal phases (4 seconds each), 8 breaths, about 2 minutes
+- [Alternate Nostril Breathing](https://oleapps.github.io/Atemkreis/en/alternate-nostril-breathing/): breathing through the left and the right nostril in turn
+- [Double Inhale (Physiological Sigh)](https://oleapps.github.io/Atemkreis/en/double-inhale/): 3 seconds in, 1 top-up breath, 6 seconds out, about 3 minutes
+- [Resonance Breathing](https://oleapps.github.io/Atemkreis/en/resonance-breathing/): 5 seconds in, 5 out (6 breaths per minute), about 5 minutes
+- [Connected Breathing](https://oleapps.github.io/Atemkreis/en/connected-breathing/): in and out without a pause, intensive exercise, about 9 minutes, safety notes
+- [Intensive Breathwork](https://oleapps.github.io/Atemkreis/en/intensive-breathwork/): 30 breaths, then a breath hold, 3 rounds, about 9 minutes, steps and safety notes
+- [Body Scan](https://oleapps.github.io/Atemkreis/en/body-scan/): guided journey through the body from feet to head, about 14 minutes
+- [Progressive Muscle Relaxation (PMR)](https://oleapps.github.io/Atemkreis/en/progressive-muscle-relaxation/): tense and let go after Edmund Jacobson, about 10 minutes
+- [Breath Meditation](https://oleapps.github.io/Atemkreis/en/breath-meditation/): gently guided, 5, 10 or 15 minutes
+- [Silent Meditation](https://oleapps.github.io/Atemkreis/en/silent-meditation/): silence with a singing bowl, about 10 minutes
+- [Dream Journey “A Place by the Sea”](https://oleapps.github.io/Atemkreis/en/a-place-by-the-sea/): about 20 minutes, to rest or fall asleep, narration and sound adjustable
+- [Dream Journey “A Forest Cabin”](https://oleapps.github.io/Atemkreis/en/a-forest-cabin/): about 20 minutes, to rest or fall asleep, narration and sound adjustable
+- [Falling Asleep with Atemkreis](https://oleapps.github.io/Atemkreis/en/sleep/): overview of exercises, dream journeys and sounds for the evening
+- [Sounds for Sleep](https://oleapps.github.io/Atemkreis/en/sleep-sounds/): rain, fire, forest stream, sea and more, 15, 30, 60 minutes or unlimited
+
+## Optional
+
+- [Sitemap](https://oleapps.github.io/Atemkreis/sitemap.xml): Alle 32 Seiten / all 32 pages
+- [Trailer Deutsch (1:05)](https://www.youtube.com/watch?v=FvGvA1GeY80): Kurzvorstellung der App
+- [Trailer English (1:11)](https://www.youtube.com/watch?v=LJFhqJDh9Uc): Short introduction to the app
+- [Instagram @atemkreisapp](https://www.instagram.com/atemkreisapp/): Neuigkeiten / news
+- Kontakt / Contact: support.oleappworks@gmx.de
