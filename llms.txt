@@ -26,7 +26,7 @@ Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site:
 
 - [4-7-8-Atmung](https://oleapps.github.io/Atemkreis/4-7-8-atmung/): 4 Sekunden ein, 7 halten, 8 aus; Voreinstellung 4 Atemzüge, etwa 1 Minute
 - [Boxatmung](https://oleapps.github.io/Atemkreis/boxatmung/): vier gleich lange Phasen (je 4 Sekunden), 8 Atemzüge, etwa 2 Minuten
-- [Wechselatmung](https://oleapps.github.io/Atemkreis/wechselatmung/): abwechselnd durch das linke und das rechte Nasenloch
+- [Wechselatmung](https://oleapps.github.io/Atemkreis/wechselatmung/): abwechselnd durch das linke und das rechte Nasenloch, 4 Sekunden ein, 4 aus, etwa 3 Minuten
 - [Doppeltes Einatmen (physiologischer Seufzer)](https://oleapps.github.io/Atemkreis/doppeltes-einatmen/): 3 Sekunden ein, 1 nachatmen, 6 aus, etwa 3 Minuten
 - [Resonanzatmung](https://oleapps.github.io/Atemkreis/resonanzatmung/): 5 Sekunden ein, 5 aus (6 Atemzüge pro Minute), etwa 5 Minuten
 - [Verbundene Atmung](https://oleapps.github.io/Atemkreis/verbundene-atmung/): ein und aus ohne Pause, intensive Übung, etwa 9 Minuten, Sicherheitshinweise
@@ -50,7 +50,7 @@ Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site:
 
 - [4-7-8 Breathing](https://oleapps.github.io/Atemkreis/en/4-7-8-breathing/): in for 4 seconds, hold for 7, out for 8; preset 4 breaths, about 1 minute
 - [Box Breathing](https://oleapps.github.io/Atemkreis/en/box-breathing/): four equal phases (4 seconds each), 8 breaths, about 2 minutes
-- [Alternate Nostril Breathing](https://oleapps.github.io/Atemkreis/en/alternate-nostril-breathing/): breathing through the left and the right nostril in turn
+- [Alternate Nostril Breathing](https://oleapps.github.io/Atemkreis/en/alternate-nostril-breathing/): breathing through the left and the right nostril in turn, 4 seconds in, 4 out, about 3 minutes
 - [Double Inhale (Physiological Sigh)](https://oleapps.github.io/Atemkreis/en/double-inhale/): 3 seconds in, 1 top-up breath, 6 seconds out, about 3 minutes
 - [Resonance Breathing](https://oleapps.github.io/Atemkreis/en/resonance-breathing/): 5 seconds in, 5 out (6 breaths per minute), about 5 minutes
 - [Connected Breathing](https://oleapps.github.io/Atemkreis/en/connected-breathing/): in and out without a pause, intensive exercise, about 9 minutes, safety notes
