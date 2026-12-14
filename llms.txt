@@ -4,7 +4,7 @@
 >
 > Atemkreis (Android app, Play Store title "Atemkreis: Breathe & Meditate") is a free app for guided breathing exercises, meditation, body scan, progressive muscle relaxation, dream journeys and sounds. No account, no ads, works offline, in English and German. Built by Ole Appworks.
 
-Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site: https://oleapps.github.io/Atemkreis/, die englische unter / English site: https://oleapps.github.io/Atemkreis/en/.
+Stand / As of: 14 December 2026 (App 1.10.1). Die deutsche Website liegt unter / German site: https://oleapps.github.io/Atemkreis/, die englische unter / English site: https://oleapps.github.io/Atemkreis/en/.
 
 ## Fakten / Facts
 
@@ -33,10 +33,10 @@ Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site:
 - [Intensive Atemtechnik](https://oleapps.github.io/Atemkreis/intensive-atemtechnik/): 30 Atemzüge, dann Atemhalt, 3 Runden, etwa 9 Minuten, Ablauf und Sicherheitshinweise
 - [Bodyscan](https://oleapps.github.io/Atemkreis/bodyscan/): geführte Reise durch den Körper von den Füßen bis zum Kopf, etwa 14 Minuten
 - [Progressive Muskelentspannung (PMR)](https://oleapps.github.io/Atemkreis/progressive-muskelentspannung/): Anspannen und Loslassen nach Edmund Jacobson, etwa 10 Minuten
-- [Atemmeditation](https://oleapps.github.io/Atemkreis/atemmeditation/): geführt, 5, 10 oder 15 Minuten
-- [Stille Meditation](https://oleapps.github.io/Atemkreis/stille-meditation/): Stille mit Klangschale, etwa 10 Minuten
-- [Traumreise „Ein Ort am Meer“](https://oleapps.github.io/Atemkreis/traumreise-ein-ort-am-meer/): etwa 20 Minuten, zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
-- [Traumreise „Eine Hütte im Wald“](https://oleapps.github.io/Atemkreis/traumreise-huette-im-wald/): etwa 20 Minuten, zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
+- [Atemmeditation](https://oleapps.github.io/Atemkreis/atemmeditation/): geführt, 5, 10, 15 oder 20 Minuten
+- [Stille Meditation](https://oleapps.github.io/Atemkreis/stille-meditation/): Stille mit Klangschale, 5, 10, 15 oder 20 Minuten (Vorgabe etwa 10)
+- [Traumreise „Ein Ort am Meer“](https://oleapps.github.io/Atemkreis/traumreise-ein-ort-am-meer/): 20 oder 30 Minuten (Vorgabe 20), zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
+- [Traumreise „Eine Hütte im Wald“](https://oleapps.github.io/Atemkreis/traumreise-huette-im-wald/): 20 oder 30 Minuten (Vorgabe 20), zum Ausruhen oder Einschlafen, Erzählweise und Klang einstellbar
 - [Einschlafen mit Atemkreis](https://oleapps.github.io/Atemkreis/einschlafen/): Übersicht der Übungen, Traumreisen und Klänge für den Abend
 - [Klänge zum Einschlafen](https://oleapps.github.io/Atemkreis/klaenge/): Regen, Feuer, Waldbach, Meer und mehr, 15, 30, 60 Minuten oder unbegrenzt
 
@@ -57,10 +57,10 @@ Stand / As of: 11 December 2026. Die deutsche Website liegt unter / German site:
 - [Intensive Breathwork](https://oleapps.github.io/Atemkreis/en/intensive-breathwork/): 30 breaths, then a breath hold, 3 rounds, about 9 minutes, steps and safety notes
 - [Body Scan](https://oleapps.github.io/Atemkreis/en/body-scan/): guided journey through the body from feet to head, about 14 minutes
 - [Progressive Muscle Relaxation (PMR)](https://oleapps.github.io/Atemkreis/en/progressive-muscle-relaxation/): tense and let go after Edmund Jacobson, about 10 minutes
-- [Breath Meditation](https://oleapps.github.io/Atemkreis/en/breath-meditation/): gently guided, 5, 10 or 15 minutes
-- [Silent Meditation](https://oleapps.github.io/Atemkreis/en/silent-meditation/): silence with a singing bowl, about 10 minutes
-- [Dream Journey “A Place by the Sea”](https://oleapps.github.io/Atemkreis/en/a-place-by-the-sea/): about 20 minutes, to rest or fall asleep, narration and sound adjustable
-- [Dream Journey “A Forest Cabin”](https://oleapps.github.io/Atemkreis/en/a-forest-cabin/): about 20 minutes, to rest or fall asleep, narration and sound adjustable
+- [Breath Meditation](https://oleapps.github.io/Atemkreis/en/breath-meditation/): gently guided, 5, 10, 15 or 20 minutes
+- [Silent Meditation](https://oleapps.github.io/Atemkreis/en/silent-meditation/): silence with a singing bowl, 5, 10, 15 or 20 minutes (preset about 10)
+- [Dream Journey “A Place by the Sea”](https://oleapps.github.io/Atemkreis/en/a-place-by-the-sea/): 20 or 30 minutes (preset 20), to rest or fall asleep, narration and sound adjustable
+- [Dream Journey “A Forest Cabin”](https://oleapps.github.io/Atemkreis/en/a-forest-cabin/): 20 or 30 minutes (preset 20), to rest or fall asleep, narration and sound adjustable
 - [Falling Asleep with Atemkreis](https://oleapps.github.io/Atemkreis/en/sleep/): overview of exercises, dream journeys and sounds for the evening
 - [Sounds for Sleep](https://oleapps.github.io/Atemkreis/en/sleep-sounds/): rain, fire, forest stream, sea and more, 15, 30, 60 minutes or unlimited
 
