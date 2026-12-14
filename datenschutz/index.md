@@ -1,25 +1,30 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 13. November 2026
+Stand: 14. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
 ## Welche Daten entstehen
 
-Beim Benutzen der App entstehen auf deinem Telefon vier Dinge:
+Beim Benutzen der App entstehen auf deinem Telefon fünf Dinge:
 
-* **Deine Einstellungen** — Erscheinungsbild, Sprache, Lautstärken, welche Klangkulisse gewählt ist, ob Stimme, Klangzeichen und Vibration an sind, wie du die einzelnen Übungen eingestellt hast und welche Routine der Startknopf zuletzt trug.
+* **Deine Einstellungen** — Erscheinungsbild, Sprache, Lautstärken, welche Klangkulisse gewählt ist, ob Stimme, Klangzeichen und Vibration an sind, wie du die einzelnen Übungen eingestellt hast und welche Routine der Startknopf zuletzt trug. Dazu dein Wochenziel (wie viele Tage pro Woche, oder kein Ziel) und ob „Gefühl festhalten“ eingeschaltet ist.
 * **Deine eigenen Routinen** — der Name, den du vergibst, und die Zeiten, die du einstellst.
 * **Deine Momente**, falls du welche anlegst — der Anlass, den du einträgst, die Übung, die Uhrzeit und die Tage.
-* **Dein Atemtagebuch** — je Übung: Zeitpunkt, Dauer, Anzahl der Atemzüge, die längste gehaltene Phase, welche Routine es war und ob du sie zu Ende gebracht oder abgebrochen hast.
+* **Dein Atemtagebuch** — je Übung: Zeitpunkt, Dauer, Anzahl der Atemzüge, die längste gehaltene Phase, welche Routine es war und ob du sie zu Ende gebracht oder abgebrochen hast. Wenn du „Gefühl festhalten“ einschaltest (ab Werk aus), kommen je Übung deine Einschätzung („Nicht so gut“, „Geht so“ oder „Gut“) und, falls du eine schreibst, eine kurze Notiz von höchstens 280 Zeichen dazu.
+* **Bewertungsanfragen** — die Zeitpunkte, zu denen die App dich um eine Bewertung gebeten hat (höchstens zwei), damit sie nicht öfter fragt.
 
 ## Wo diese Daten liegen
 
 Ausschließlich auf deinem Telefon, im privaten Speicherbereich der App. Sie werden nicht übertragen, nicht ausgewertet und nicht an Dritte weitergegeben. Der Entwickler hat keinen Zugriff darauf.
 
+## Bewertung bei Google Play
+
+Die App kann dir höchstens zweimal das Bewertungsfenster von Google Play anzeigen. Ob und wie du dort bewertest, entscheidest du. Eine Bewertung verarbeitet Google Play, nicht Atemkreis. Die App überträgt dabei nichts und erfährt nicht, ob oder wie du bewertet hast. Für die Bewertung gilt die Datenschutzerklärung von Google. Die Zeile „Atemkreis bewerten“ in den Einstellungen öffnet nur die Seite von Atemkreis im Play Store.
+
 ## Sicherungskopien
 
-Du kannst eine Sicherungsdatei erstellen. Wohin sie gespeichert und ob sie weitergegeben wird, entscheidest allein du. Die App verschickt sie nicht von sich aus.
+Du kannst eine Sicherungsdatei erstellen. Sie enthält alle oben genannten Daten, auch deine Einschätzungen und Notizen. Wohin sie gespeichert und ob sie weitergegeben wird, entscheidest allein du. Die App verschickt sie nicht von sich aus.
 
 ## Löschen
 
@@ -46,7 +51,7 @@ Atemkreis richtet sich an Erwachsene und ist nicht für Kinder bestimmt.
 
 ## Kein medizinisches Angebot
 
-Atemkreis ist keine medizinische Anwendung und ersetzt keine ärztliche Behandlung oder Beratung.
+Atemkreis ist keine medizinische Anwendung und ersetzt keine ärztliche Beratung.
 
 ## Kontakt
 
