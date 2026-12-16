@@ -9,26 +9,26 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oleapps.github.io/Atemkreis/uebung/">
 <meta property="og:title" content="Atemkreis">
-<meta property="og:description" content="Geteilte Atemübung · Shared breathing exercise">
+<meta property="og:description" content="Geteilte Übung · Shared exercise">
 <meta property="og:image" content="https://oleapps.github.io/Atemkreis/uebung/vorschau.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Atemkreis">
 <!--
-  Geteilte Übung (Atemkreis, 01.11.2026). Die Übung steht nur im Fragment
-  hinter „#“ — ein Browser schickt es nie an diese Seite. Die Seite liest es
-  nur hier, lokal, und zeigt den Namen als Text. Kein Skript, keine Schrift
+  Geteilte Übung (Atemkreis, 01.11.2026) und Übungsfolge (16.12.2026). Sie
+  steht nur im Fragment hinter „#“ — ein Browser schickt es nie an diese
+  Seite. Die Seite liest es nur hier, lokal, und zeigt Namen als Text. Kein Skript, keine Schrift
   und kein Bild von außen, keine Anfrage, kein Zähler. Die og-Angaben sind
   die Vorschaukarte im Messenger; sie kennt die Übung nicht (das Fragment
   erreicht den Messenger-Abruf nie), das Bild liegt neben dieser Seite.
   Quelle im App-Repository: web/Atemkreis/uebung/index.html (bewacht in
-  tests/core/teilen.test.ts).
+  tests/core/teilen.test.ts und folgeTeilen.test.ts).
 -->
 <style>
-  :root { --bg: #F4F1EC; --text: #1E2A33; --muted: #5B6670; --accent: #2C6288; --on-accent: #FFFFFF; }
+  :root { --bg: #F4F1EC; --text: #1E2A33; --muted: #5B6670; --accent: #2C6288; --on-accent: #FFFFFF; --linie: rgba(30, 42, 51, .14); }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121A20; --text: #E8ECEF; --muted: #A5B0B8; --accent: #7FA8C4; --on-accent: #0E161C; }
+    :root { --bg: #121A20; --text: #E8ECEF; --muted: #A5B0B8; --accent: #7FA8C4; --on-accent: #0E161C; --linie: rgba(232, 236, 239, .16); }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
@@ -38,6 +38,14 @@
            border: 6px solid var(--accent); }
   h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
   .name { font-size: 26px; font-weight: 700; margin: 0 0 32px; overflow-wrap: anywhere; }
+  .mitFolge .name { margin-bottom: 20px; }
+  .mitFolge h1 { margin-bottom: 12px; }
+  ol { list-style: none; margin: 0 0 12px; padding: 0; text-align: left; border-top: 1px solid var(--linie); }
+  li { display: flex; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--linie); }
+  li span:first-child { color: var(--muted); min-width: 1ch; font-variant-numeric: tabular-nums; }
+  li span:last-child { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  p.dauer { color: var(--muted); margin: 0 0 32px; }
+  [hidden] { display: none; }
   a.knopf { display: block; margin: 0 0 14px; padding: 15px 20px; border-radius: 999px;
             text-decoration: none; font-weight: 600; }
   a.haupt { background: var(--accent); color: var(--on-accent); }
@@ -47,13 +55,16 @@
 </style>
 </head>
 <body>
-<main>
+<main id="seite">
   <div class="kreis" aria-hidden="true"></div>
-  <h1 id="titel">Dir wurde eine Atemübung geschickt</h1>
+  <h1 id="titel">Dir wurde etwas aus Atemkreis geschickt</h1>
   <p class="name" id="name"></p>
+  <ol id="schritte" hidden></ol>
+  <p class="dauer" id="dauer" hidden></p>
   <a class="knopf haupt" id="oeffnen" href="#">In Atemkreis öffnen</a>
   <p class="hinweis" id="hinweis" hidden></p>
   <a class="knopf neben" id="store" href="https://play.google.com/store/apps/details?id=de.ole.breathing">Atemkreis im Play Store</a>
+  <p class="hinweis" id="danach" hidden></p>
   <p class="leise" id="leise">Atemkreis: Atemübungen, Meditation, PMR und Bodyscan. Ohne Konto, ohne Werbung, offline.</p>
 </main>
 <script>
@@ -61,11 +72,41 @@
   var PLAY = 'https://play.google.com/store/apps/details?id=de.ole.breathing';
   var deutsch = (navigator.language || '').toLowerCase().indexOf('de') === 0;
   var T = deutsch
-    ? { titel: 'Dir wurde eine Atemübung geschickt:', empfohlen: 'Dir wurde eine Übung empfohlen:', ohne: 'Dir wurde eine Atemübung geschickt', oeffnen: 'In Atemkreis öffnen', store: 'Atemkreis im Play Store', hinweis: 'Öffnet sich Atemkreis mit einer Fehlermeldung? Dann aktualisiere die App im Play Store.', leise: 'Atemkreis: Atemübungen, Meditation, PMR und Bodyscan. Ohne Konto, ohne Werbung, offline.' }
-    : { titel: 'Someone sent you a breathing exercise:', empfohlen: 'Someone recommended an exercise:', ohne: 'Someone sent you a breathing exercise', oeffnen: 'Open in Atemkreis', store: 'Get Atemkreis on Google Play', hinweis: 'Does Atemkreis open with an error? Update the app in the Play Store.', leise: 'Atemkreis: breathing exercises, meditation, PMR and body scan. No account, no ads, offline.' };
+    ? { titel: 'Dir wurde eine Atemübung geschickt:', empfohlen: 'Dir wurde eine Übung empfohlen:', folgeVorlage: 'Dir wurde eine Übungsfolge empfohlen:', folge: 'Dir wurde eine Übungsfolge geschickt:', ohne: 'Dir wurde etwas aus Atemkreis geschickt', gesamt: 'zusammen etwa {minutes} Min', mindestens: 'zusammen mindestens etwa {minutes} Min', neu: 'Neue Übung', danach: 'Nach dem Installieren einfach noch einmal auf den Link tippen.', android: 'Atemkreis gibt es zurzeit nur für Android.', oeffnen: 'In Atemkreis öffnen', store: 'Atemkreis im Play Store', hinweis: 'Öffnet sich Atemkreis mit einer Fehlermeldung? Dann aktualisiere die App im Play Store.', leise: 'Atemkreis: Atemübungen, Meditation, PMR und Bodyscan. Ohne Konto, ohne Werbung, offline.' }
+    : { titel: 'Someone sent you a breathing exercise:', empfohlen: 'Someone recommended an exercise:', folgeVorlage: 'Someone recommended a sequence of exercises:', folge: 'Someone sent you a sequence of exercises:', ohne: 'Someone sent you something from Atemkreis', gesamt: 'about {minutes} min in total', mindestens: 'at least about {minutes} min in total', neu: 'New exercise', danach: 'After installing, just tap the link again.', android: 'Atemkreis is currently available for Android only.', oeffnen: 'Open in Atemkreis', store: 'Get Atemkreis on Google Play', hinweis: 'Does Atemkreis open with an error? Update the app in the Play Store.', leise: 'Atemkreis: breathing exercises, meditation, PMR and body scan. No account, no ads, offline.' };
   document.documentElement.lang = deutsch ? 'de' : 'en';
 
-  // Das Fragment: „<fassung>.<daten>“, Base64url. Nur der Name wird gelesen.
+  // Namen in der Sprache des Lesers, an derselben Stelle wie in der App
+  // (SHARE_TEMPLATE_IDS, SHARE_SEQUENCE_IDS): nur hinten anhängen. Eine neue
+  // Übung kommt erst hierher, dann in die App.
+  var UEBUNGEN = [
+    ['4-7-8 Atmung', '4-7-8 Breathing'],
+    ['Boxatmung', 'Box Breathing'],
+    ['Wechselatmung', 'Alternate Nostril Breathing'],
+    ['Resonanzatmung', 'Resonance Breathing'],
+    ['Intensive Atemtechnik', 'Intensive Breathwork'],
+    ['Intensive Atemtechnik ohne Uhr', 'Intensive Breathwork without a clock'],
+    ['Langsame Atemtechnik', 'Slow Breathwork'],
+    ['Schnelle Atemtechnik', 'Fast Breathwork'],
+    ['Verbundene Atmung', 'Connected Breathing'],
+    ['Physiologischer Seufzer', 'Physiological Sigh'],
+    ['Progressive Muskelentspannung', 'Progressive Muscle Relaxation'],
+    ['Bodyscan', 'Body Scan'],
+    ['Atemmeditation', 'Breath Meditation'],
+    ['Stille Meditation', 'Silent Meditation'],
+    ['Ein Ort am Meer', 'A Place by the Sea'],
+    ['Klänge', 'Sounds'],
+    ['Eine Hütte im Wald', 'A Forest Cabin']
+  ];
+  var FOLGEN = [
+    ['Mein Abend', 'My evening'],
+    ['Mein Morgen', 'My morning'],
+    ['Nach der Arbeit', 'After work']
+  ];
+  function uebersetzt(liste, stelle) { return liste[stelle] ? liste[stelle][deutsch ? 0 : 1] : null; }
+
+  // Das Fragment: „<fassung>.<daten>“, Base64url. Gelesen wird, was hier steht:
+  // der Name, bei einer Folge dazu Schritte und Dauer.
   // Fassung 1: UTF-8-JSON, Name in „n“. Fassung 2 (eigene Übung) und 3
   // (Vorlage): gepackte Bytes — ein Byte Merkmale, dann Zahlen (je ein bis
   // vier Bytes), mit Merkmal 128 ein Erweiterungsblock (Länge, dann Bytes),
@@ -73,26 +114,70 @@
   // (core/model/shareLink.ts).
   var fragment = location.hash.replace(/^#/, '');
   var name = '';
+  var folge = null;
   var m = /^(\d{1,4})\.([A-Za-z0-9_-]+)$/.exec(fragment);
   function text(bytes) { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  function leser(bytes, i) {
+    return {
+      zahl: function () {
+        var n = 0, faktor = 1;
+        for (var k = 0; k < 4; k++) {
+          var b = bytes[i++];
+          if (b === undefined) throw new Error('kurz');
+          n += (b & 127) * faktor;
+          if (b < 128) return n;
+          faktor *= 128;
+        }
+        throw new Error('lang');
+      },
+      block: function (laenge) {
+        i += laenge;
+        if (i > bytes.length) throw new Error('kurz');
+        return bytes.subarray(i - laenge, i);
+      },
+      rest: function () { return bytes.subarray(i); },
+      amEnde: function () { return i === bytes.length; }
+    };
+  }
+  // Fassung 4 (Übungsfolge): Merkmale, [Stelle der Vorlage], Minuten, Zahl der
+  // Schritte, je Schritt „Wert × 4 + Art“ (0 Vorlage, 1 Vorlage zum
+  // Einschlafen, 2 eigene Übung mit ihren Bytes der Fassung 2),
+  // [Erweiterung], Länge und Name. Eine Stelle, die hier noch fehlt, heißt
+  // „Neue Übung“; jeder andere unbekannte Aufbau ist ein unbekannter Link.
+  function folgeAus(bytes) {
+    var f = bytes[0], l = leser(bytes, 1);
+    if (f === undefined || f & 124) throw new Error('neu');
+    var vorlage = f & 1 ? l.zahl() : -1;
+    var minuten = l.zahl(), anzahl = l.zahl(), schritte = [];
+    if (minuten < 1 || anzahl < 2 || anzahl > 3) throw new Error('neu');
+    for (var k = 0; k < anzahl; k++) {
+      var kopf = l.zahl(), art = kopf % 4, wert = Math.floor(kopf / 4);
+      if (art < 2) schritte.push(uebersetzt(UEBUNGEN, wert) || T.neu);
+      else {
+        var inhalt = l.block(wert);
+        if (art === 3) throw new Error('neu');
+        var eigen = nameAus('2', inhalt).trim().slice(0, 48);
+        if (!eigen) throw new Error('leer');
+        schritte.push(eigen);
+      }
+    }
+    if (f & 128) l.block(l.zahl());
+    var eigener = text(l.block(l.zahl())).trim().slice(0, 48);
+    if (!l.amEnde()) throw new Error('lang');
+    return {
+      vorlage: vorlage >= 0,
+      name: uebersetzt(FOLGEN, vorlage) || eigener,
+      schritte: schritte,
+      dauer: (f & 2 ? T.mindestens : T.gesamt).replace('{minutes}', String(minuten))
+    };
+  }
   function nameAus(fassung, bytes) {
     if (fassung === '1') {
       var daten = JSON.parse(text(bytes));
       return daten && typeof daten.n === 'string' ? daten.n : '';
     }
     if ((fassung !== '2' && fassung !== '3') || bytes.length < 1) return '';
-    var f = bytes[0], i = 1;
-    function zahl() {
-      var n = 0, faktor = 1;
-      for (var k = 0; k < 4; k++) {
-        var b = bytes[i++];
-        if (b === undefined) throw new Error('kurz');
-        n += (b & 127) * faktor;
-        if (b < 128) return n;
-        faktor *= 128;
-      }
-      throw new Error('lang');
-    }
+    var f = bytes[0], l = leser(bytes, 1), zahl = l.zahl;
     function ueberspringe(anzahl) { for (var k = 0; k < anzahl; k++) zahl(); }
     if (fassung === '3') {
       if (f & 127) return '';
@@ -103,12 +188,8 @@
       else ueberspringe(1);                                       // Gesamtdauer
       if (f & 4) ueberspringe(1);                                 // Ausklang
     }
-    if (f & 128) {                                                // Erweiterung
-      var laenge = zahl();
-      i += laenge;
-      if (i > bytes.length) throw new Error('kurz');
-    }
-    return text(bytes.subarray(i));
+    if (f & 128) l.block(zahl());                                 // Erweiterung
+    return text(l.rest());
   }
   if (m) {
     try {
@@ -117,14 +198,44 @@
       var binaer = atob(b64);
       var bytes = new Uint8Array(binaer.length);
       for (var i = 0; i < binaer.length; i++) bytes[i] = binaer.charCodeAt(i);
-      name = nameAus(m[1], bytes).trim().slice(0, 48);
-    } catch (e) { name = ''; }
+      if (m[1] === '4') {
+        folge = folgeAus(bytes);
+        name = folge.name;
+      } else name = nameAus(m[1], bytes).trim().slice(0, 48);
+    } catch (e) { name = ''; folge = null; }
   }
 
-  document.getElementById('titel').textContent = name ? (m[1] === '3' ? T.empfohlen : T.titel) : T.ohne;
+  document.getElementById('titel').textContent = folge ? (folge.vorlage ? T.folgeVorlage : T.folge)
+    : name ? (m[1] === '3' ? T.empfohlen : T.titel) : T.ohne;
   document.getElementById('name').textContent = name;
   document.getElementById('store').textContent = T.store;
   document.getElementById('leise').textContent = T.leise;
+  if (folge) {
+    var liste = document.getElementById('schritte');
+    document.getElementById('seite').className = 'mitFolge';
+    folge.schritte.forEach(function (schritt, k) {
+      var zeile = document.createElement('li');
+      [String(k + 1), schritt].forEach(function (wort) {
+        var teil = document.createElement('span');
+        teil.textContent = wort;
+        zeile.appendChild(teil);
+      });
+      liste.appendChild(zeile);
+    });
+    liste.hidden = false;
+    var dauer = document.getElementById('dauer');
+    dauer.textContent = folge.dauer;
+    dauer.hidden = false;
+  }
+
+  // Nach dem Installieren kommt die Übung nicht von selbst; auf dem iPhone
+  // gibt es Atemkreis nicht.
+  var iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (iphone || m) {
+    var danach = document.getElementById('danach');
+    danach.textContent = iphone ? T.android : T.danach;
+    danach.hidden = false;
+  }
 
   // Rückfall, wenn der App Link nicht greift: Android öffnet Atemkreis über
   // das Schema der App, sonst den Play Store. Gebaut hier, lokal.
