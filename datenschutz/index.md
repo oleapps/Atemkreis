@@ -51,7 +51,7 @@ Atemkreis richtet sich an Erwachsene und ist nicht für Kinder bestimmt.
 
 ## Kein medizinisches Angebot
 
-Atemkreis ist keine medizinische Anwendung und ersetzt keine ärztliche Beratung.
+Atemkreis ist keine medizinische Anwendung und ersetzt keine ärztliche Behandlung oder Beratung.
 
 ## Kontakt
 
