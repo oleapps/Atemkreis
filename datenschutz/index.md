@@ -1,6 +1,6 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 14. Dezember 2026
+Stand: 24. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
@@ -25,6 +25,10 @@ Die App kann dir höchstens zweimal das Bewertungsfenster von Google Play anzeig
 ## Sicherungskopien
 
 Du kannst eine Sicherungsdatei erstellen. Sie enthält alle oben genannten Daten, auch deine Einschätzungen und Notizen. Wohin sie gespeichert und ob sie weitergegeben wird, entscheidest allein du. Die App verschickt sie nicht von sich aus.
+
+## Teilen und verschenken
+
+Wenn du eine Übung teilst oder einen Moment verschenkst, steht der Inhalt im Link selbst. Die App speichert deine Worte nicht und verschickt nichts von sich aus. Wem du den Link schickst, entscheidest du. Wer ihn hat, kann den Inhalt lesen. Die Webseite liest den Inhalt nur im Browser und bekommt ihn nicht übermittelt. Sie liegt bei GitHub, das beim Aufrufen technische Daten wie die IP-Adresse verarbeitet.
 
 ## Löschen
 
