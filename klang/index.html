@@ -51,9 +51,10 @@ main { min-height: 100vh; min-height: 100svh; display: flex; justify-content: ce
 @keyframes da { from { opacity: 0; } }
 #feld { position: relative; flex: none; align-self: center; margin: 0 -24px; width: min(100vw, 376px, max(270px, calc(var(--h) - 330px))); aspect-ratio: 1; cursor: pointer; touch-action: manipulation; }
 #feld svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-#an { min-height: 126px; margin-top: 16px; text-align: center; overflow-wrap: anywhere; }
+#an { min-height: 146px; margin-top: 12px; text-align: center; overflow-wrap: anywhere; }
 #an h1 { font-size: 27px; line-height: 1.28; font-weight: 700; text-wrap: balance; }
 #an h1.hinweis { font-size: 20px; line-height: 1.4; font-weight: 600; }
+#an #thema { margin: 0 0 4px; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 #an p { margin-top: 8px; color: var(--mu); text-wrap: balance; }
 .unten { margin-top: auto; padding-top: 10px; }
 .gross { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; border-radius: 99px; background: var(--ac); color: var(--on); font-weight: 700; font-size: 18px; text-decoration: none; }
@@ -79,7 +80,7 @@ main { min-height: 100vh; min-height: 100svh; display: flex; justify-content: ce
         <circle id="welle" fill="none" stroke-width="3" opacity="0"/>
       </svg>
     </div>
-    <div id="an" aria-live="polite" tabindex="-1"><h1 id="titel"></h1><p id="zeile"></p></div>
+    <div id="an" aria-live="polite" tabindex="-1"><p id="thema"></p><h1 id="titel"></h1><p id="zeile"></p></div>
     <div class="unten">
       <button type="button" class="gross" id="spiel"></button>
       <a class="gross" id="entdecken" hidden></a>
@@ -817,6 +818,10 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
   var T = deutsch
     ? { monate: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], von: 'Der {m} von {n}', ohne: 'Ein {m} für dich', zeile: 'Jeder Ton ist ein Tag, an dem sich {n} Zeit zum Atmen genommen hat.', jemand: 'jemand', mit: 'Atme mit, wenn du magst.', ende: 'Das war der {m} von {n}.', endeOhne: 'Das war dieser {m}.', offen: 'So weit klingt der {m} von {n}.', offenOhne: 'So weit klingt dieser {m}.', frage: 'Und wie klingt deiner?', spiel: 'Anhören', halt: 'Anhalten', entdecken: 'Atemkreis entdecken', noch: 'Noch einmal hören', ausDer: 'Aus der App', kaputt: 'Dieser Monat ist nicht ganz angekommen. Bitte lass ihn dir noch einmal schicken.', stumm: 'Die Musik lässt sich gerade nicht laden. Bitte versuch es noch einmal.' }
     : { monate: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], von: '{n}’s {m}', ohne: '{m}, for you', zeile: 'Every note is a day {n} took time to breathe.', jemand: 'someone', mit: 'Breathe along if you like.', ende: 'That was {n}’s {m}.', endeOhne: 'That was this {m}.', offen: 'That’s {n}’s {m} so far.', offenOhne: 'That’s this {m} so far.', frage: 'And what does yours sound like?', spiel: 'Listen', halt: 'Stop', entdecken: 'Discover Atemkreis', noch: 'Listen again', ausDer: 'From the app', kaputt: 'This month didn’t arrive in one piece. Please ask for it to be sent again.', stumm: 'The music can’t be loaded right now. Please try again.' };
+  // Die Titel der Monate, je Nummer der Akkorde (EDITION) — dieselben wie in der App (`monthThemes`).
+  var THEMEN = deutsch
+    ? [['Stille, dann Licht', 'Warten auf den Frühling', 'Aufbruch', 'Regen und Sonne', 'Alles blüht', 'Lange helle Abende', 'Warme Nacht', 'Goldenes Licht', 'Der Sommer geht', 'Fallende Blätter', 'Nebel, und am Ende ein Licht', 'Heimkommen']]
+    : [['Stillness, then light', 'Waiting for spring', 'Setting out', 'Rain and sun', 'Everything in bloom', 'Long bright evenings', 'Warm night', 'Golden light', 'Summer is leaving', 'Falling leaves', 'Fog, and a light at the end', 'Coming home']];
   document.documentElement.lang = deutsch ? 'de' : 'en';
   var $ = function (id) { return document.getElementById(id); };
   $('entdecken').textContent = T.entdecken;
@@ -1120,6 +1125,8 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
       // Schon holen, damit es beim Tipp gleich klingt. Ein Fehler zeigt sich erst dort.
       gebraucht().forEach(function (n) { hole(n).catch(function () {}); });
     }
+    $('thema').textContent = monat ? THEMEN[monat.edition][monat.month] : '';
+    $('thema').hidden = !monat;
     male();
     ruhe();
     knoepfe(false);
