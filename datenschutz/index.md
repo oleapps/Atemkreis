@@ -1,16 +1,17 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 24. Dezember 2026
+Stand: 25. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
 ## Welche Daten entstehen
 
-Beim Benutzen der App entstehen auf deinem Telefon fünf Dinge:
+Beim Benutzen der App entstehen auf deinem Telefon sechs Dinge:
 
 * **Deine Einstellungen** — Erscheinungsbild, Sprache, Lautstärken, welche Klangkulisse gewählt ist, ob Stimme, Klangzeichen und Vibration an sind, wie du die einzelnen Übungen eingestellt hast und welche Routine der Startknopf zuletzt trug. Dazu dein Wochenziel (wie viele Tage pro Woche, oder kein Ziel) und ob „Gefühl festhalten“ eingeschaltet ist.
 * **Deine eigenen Routinen** — der Name, den du vergibst, und die Zeiten, die du einstellst.
 * **Deine Momente**, falls du welche anlegst — der Anlass, den du einträgst, die Übung, die Uhrzeit und die Tage.
+* **Deine Flaschenpost**, falls du eine schreibst — deine Worte (höchstens 140 Zeichen), wann du sie geschrieben hast und wann sie wieder auftaucht.
 * **Dein Atemtagebuch** — je Übung: Zeitpunkt, Dauer, Anzahl der Atemzüge, die längste gehaltene Phase, welche Routine es war und ob du sie zu Ende gebracht oder abgebrochen hast. Wenn du „Gefühl festhalten“ einschaltest (ab Werk aus), kommen je Übung deine Einschätzung („Nicht so gut“, „Geht so“ oder „Gut“) und, falls du eine schreibst, eine kurze Notiz von höchstens 280 Zeichen dazu.
 * **Bewertungsanfragen** — die Zeitpunkte, zu denen die App dich um eine Bewertung gebeten hat (höchstens zwei), damit sie nicht öfter fragt.
 
