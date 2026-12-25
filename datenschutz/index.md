@@ -29,7 +29,7 @@ Du kannst eine Sicherungsdatei erstellen. Sie enthält alle oben genannten Daten
 
 ## Teilen und verschenken
 
-Wenn du eine Übung teilst oder einen Moment verschenkst, steht der Inhalt im Link selbst. Die App speichert deine Worte nicht und verschickt nichts von sich aus. Wem du den Link schickst, entscheidest du. Wer ihn hat, kann den Inhalt lesen. Die Webseite liest den Inhalt nur im Browser und bekommt ihn nicht übermittelt. Sie liegt bei GitHub, das beim Aufrufen technische Daten wie die IP-Adresse verarbeitet.
+Wenn du eine Übung teilst, einen Moment verschenkst oder einen Monat aus deinem Klangtagebuch verschickst, steht der Inhalt im Link selbst. Bei einem Monat sind das deine Übungstage mit Klavierton, Dauer, Art der Übung und ungefährer Tageszeit, dazu dein Name, falls du ihn einträgst. Die App speichert deine Worte nicht und verschickt nichts von sich aus. Wem du den Link schickst, entscheidest du. Wer ihn hat, kann den Inhalt lesen. Die Webseite liest den Inhalt nur im Browser und bekommt ihn nicht übermittelt. Sie liegt bei GitHub, das beim Aufrufen technische Daten wie die IP-Adresse verarbeitet.
 
 ## Löschen
 
