@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <title>Atemkreis</title>
 <meta property="og:type" content="website">
@@ -812,6 +812,276 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
 })();
 </script>
 <script>
+/*
+ * Der Klangrechner der App (modules/atemkreis-music, Renderer.kt) für den Browser.
+ * `rechne({ stueck, toene, handy })` mischt die ganze Partitur zu einer Tonspur: links, rechts, 44,1 kHz.
+ * `handy`: für den kleinen Lautsprecher eines Telefons. Er verzerrt lange tiefe Töne (es knistert), deshalb
+ * gehen die Tiefen nur so weit, wie die Membran es schafft, und ein leiser Schimmer eine Oktave höher trägt mit.
+ * Die Funktion steht für sich: Sie läuft als eigener Arbeiter, damit das Bild nicht stockt.
+ */
+function Mischwerk() {
+  'use strict';
+  var RATE = 44100, PI = Math.PI, SCHRITT = 441, SCHLEIFE = 1 << 17;
+  var BETT = [.8, .5, .36, .22, .15], FLAECHE = [.9, .8, .75, .6, .5];
+  function kl(x, a, b) { return x < a ? a : x > b ? b : x; }
+  // Filter zweiter Ordnung: [b0, b1, b2, a1, a2]
+  function pass(f, q, hoch) {
+    var w = 2 * PI * Math.min(f, RATE * .49) / RATE, al = Math.sin(w) / (2 * q), a0 = 1 + al, c = Math.cos(w), b = (hoch ? 1 + c : 1 - c) / 2;
+    return [b / a0, (hoch ? -2 : 2) * b / a0, b / a0, -2 * c / a0, (1 - al) / a0];
+  }
+  function tiefpass(f, db) { return pass(f, Math.pow(10, db / 20), false); }
+  function hochpass(f) { return pass(f, Math.SQRT1_2, true); }
+  function sanfterHochpass(f) { var k = Math.tan(PI * f / RATE); return [1 / (1 + k), -1 / (1 + k), 0, (k - 1) / (k + 1), 0]; }
+  function filtere(x, k, rueckwaerts) {
+    var b0 = k[0], b1 = k[1], b2 = k[2], a1 = k[3], a2 = k[4], x1 = 0, x2 = 0, y1 = 0, y2 = 0, n = x.length, i, v, y;
+    for (var j = 0; j < n; j++) {
+      i = rueckwaerts ? n - 1 - j : j;
+      v = x[i];
+      y = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+      if (y < 1e-20 && y > -1e-20) y = 0;
+      x2 = x1; x1 = v; y2 = y1; y1 = y;
+      x[i] = y;
+    }
+    return x;
+  }
+  function beideWege(x, k) { filtere(x, k, false); filtere(x, k, true); }
+
+  function fourier(n) {
+    var c = new Float64Array(n / 2), s = new Float64Array(n / 2);
+    for (var i = 0; i < n / 2; i++) { c[i] = Math.cos(2 * PI * i / n); s[i] = Math.sin(2 * PI * i / n); }
+    return function (re, im, zurueck) {
+      var i, j = 0, t, bit;
+      for (i = 1; i < n; i++) {
+        for (bit = n >> 1; j & bit; bit >>= 1) j ^= bit;
+        j |= bit;
+        if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+      }
+      for (var len = 2; len <= n; len <<= 1) {
+        var h = len >> 1, st = n / len;
+        for (i = 0; i < n; i += len) for (var q = i, k = 0; q < i + h; q++, k += st) {
+          var wr = c[k], wi = zurueck ? s[k] : -s[k], u = q + h, x = re[u] * wr - im[u] * wi, y = re[u] * wi + im[u] * wr;
+          re[u] = re[q] - x; im[u] = im[q] - y; re[q] += x; im[q] += y;
+        }
+      }
+      if (zurueck) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+    };
+  }
+
+  function ton(toene, n, L, R, raum) {
+    var weich = toene[n.basis + '_0'], stark = toene[n.basis + '_1'];
+    if (!weich) return;
+    var k = stark ? kl((n.gain - .47) / .5, 0, 1) : 0, tempo = Math.pow(2, (n.pitch - n.basis) / 12), start = Math.round(n.at * RATE);
+    var lang = Math.floor((Math.max(weich.length, stark ? stark.length : 0) / tempo) + .05 * RATE);
+    var aus = n.release === null || n.release >= n.at + 5.2 ? Infinity : Math.max(n.at + .45, n.release) * RATE;
+    var f = tiefpass(n.tone, .3), pan = kl((n.pitch - 64) / 50, -.3, .3), pl = Math.cos((pan + 1) / 4 * PI), pr = Math.sin((pan + 1) / 4 * PI);
+    var fall = Math.exp(-1 / (.22 * RATE)), pegel = n.gain, x1 = 0, x2 = 0, y1 = 0, y2 = 0, nl = L.length;
+    if (k < .02) stark = null;
+    if (k > .98) { weich = stark; stark = null; k = 0; }
+    for (var i = 0; i < lang; i++) {
+      var t = start + i;
+      if (t >= nl) break;
+      var pos = i * tempo, p = Math.floor(pos), r = pos - p, x = p + 1 < weich.length ? (weich[p] * (1 - r) + weich[p + 1] * r) * (1 - k) : 0;
+      if (stark && p + 1 < stark.length) x += (stark[p] * (1 - r) + stark[p + 1] * r) * k;
+      if (t >= aus) pegel *= fall;
+      if (pegel < 1e-5) break;
+      var y = f[0] * x + f[1] * x1 + f[2] * x2 - f[3] * y1 - f[4] * y2;
+      x2 = x1; x1 = x; y2 = y1; y1 = y;
+      y *= pegel;
+      L[t] += y * pl; R[t] += y * pr; raum[t] += y * n.room;
+    }
+  }
+
+  /** Die Atemkurve des Klangbetts, Abtastwert für Abtastwert. */
+  function atemkurve(punkte, n) {
+    var o = new Float32Array(n), s = 0;
+    for (var t = 0; t < n; t++) {
+      var z = t / RATE;
+      while (s + 1 < punkte.length && punkte[s + 1][0] <= z) s++;
+      var a = punkte[s], b = punkte[s + 1];
+      o[t] = b ? a[1] + (b[1] - a[1]) * kl((z - a[0]) / (b[0] - a[0]), 0, 1) : a[1];
+    }
+    return o;
+  }
+  function bett(stueck, handy, n, kurve) {
+    var o = new Float32Array(n);
+    stueck.pads.forEach(function (d, nr) {
+      var a = Math.floor(Math.max(0, d.from - .25) * RATE), b = Math.min(n, Math.floor((d.to + .6) * RATE)), blende = new Float32Array(Math.max(0, b - a));
+      for (var t = a; t < b; t++) {
+        var z = t / RATE;
+        blende[t - a] = Math.min(nr ? kl((z - d.from + .25) / .8, 0, 1) : 1, 1 - kl((z - d.to + .25) / .8, 0, 1));
+      }
+      function stimme(hoehe, cent, laut, sinus) {
+        [-cent, cent].forEach(function (c) {
+          var schritt = 440 * Math.pow(2, (hoehe - 69) / 12 + c / 1200) / RATE, ph = 0;
+          // Der Sinus läuft als Drehung mit, das ist viel schneller als Math.sin.
+          var dc = Math.cos(2 * PI * schritt), ds = Math.sin(2 * PI * schritt), co = 1, si = 0, h;
+          for (var t = a; t < b; t++) {
+            if (sinus) {
+              o[t] += si * laut * blende[t - a];
+              h = co * dc - si * ds; si = si * dc + co * ds; co = h;
+            } else {
+              o[t] += (ph < .25 ? 4 * ph : ph < .75 ? 2 - 4 * ph : 4 * ph - 4) * laut * blende[t - a];
+              ph += schritt;
+              if (ph >= 1) ph -= 1;
+            }
+          }
+        });
+      }
+      d.pitches.forEach(function (m, j) {
+        var g = BETT[Math.min(j, 4)];
+        if (j) return stimme(m, 3, g, false);
+        if (!handy) return stimme(m, 3, g, true);
+        // Am Handy tragen den tiefsten Ton vor allem seine Obertöne; das Ohr ergänzt den Grundton.
+        stimme(m, 3, .29 * g, true);
+        stimme(m + 12, 4, .31 * g, true);
+        stimme(m + 19, 4, .09 * g, true);
+      });
+    });
+    filtere(o, tiefpass(700, 1), false);
+    for (var t = 0; t < n; t++) o[t] *= kurve[t];
+    return o;
+  }
+
+  /** Eine weiche Fläche, als nahtlose Schleife: Jeder Oberton ist ein schmales Band statt einer Linie. */
+  function schleife(m, fft) {
+    var f0 = 440 * Math.pow(2, (m - 69) / 12), fach = RATE / SCHLEIFE, re = new Float64Array(SCHLEIFE), im = new Float64Array(SCHLEIFE), s = 1000 + m;
+    function z() { s = s * 16807 % 2147483647; return 2 * PI * s / 2147483647; }
+    function setze(k, v, pl, pr) {
+      var lr = v * Math.cos(pl), li = v * Math.sin(pl), rr = v * Math.cos(pr), ri = v * Math.sin(pr);
+      re[k] += lr - ri; im[k] += li + rr; re[SCHLEIFE - k] += lr + ri; im[SCHLEIFE - k] += rr - li;
+    }
+    for (var h = 1; h < 40 && f0 * h <= 6000; h++) {
+      var f = f0 * h, a = Math.pow(h, -1.15) * (h % 2 ? 1 : .8) * (.12 + .88 / (1 + Math.pow(170 / f, 6))), br = f * (Math.pow(2, 7 / 1200) - 1) * Math.pow(h, .15);
+      for (var k = Math.max(1, Math.floor((f - 4 * br) / fach)), e = Math.floor((f + 4 * br) / fach); k <= e; k++) {
+        var d = (k * fach - f) / br, pl = z(), pr = z();
+        setze(k, a * Math.exp(-.5 * d * d) / Math.sqrt(br) * Math.sqrt(fach) * .45 * SCHLEIFE, pl, pr);
+      }
+      var gleich = z();
+      setze(Math.round(f / fach), a * .45 * SCHLEIFE, gleich, gleich);
+    }
+    fft(re, im, true);
+    return [Float32Array.from(re), Float32Array.from(im)];
+  }
+  function flaeche(stueck, L, R, raum, kurve) {
+    var n = L.length, fft = fourier(SCHLEIFE), fertig = {}, l = new Float32Array(n), r = new Float32Array(n), t, spitze = 1e-9;
+    stueck.pads.forEach(function (d, nr) {
+      var a = Math.floor(Math.max(0, d.from - .35) * RATE), b = Math.min(n, Math.floor((d.to + .9) * RATE)), blende = new Float32Array(Math.max(0, b - a));
+      for (var t = a; t < b; t++) {
+        var z = t / RATE;
+        blende[t - a] = Math.sin(PI / 2 * (nr ? kl((z - d.from + .35) / 1.2, 0, 1) : 1)) * Math.sin(PI / 2 * (1 - kl((z - d.to + .35) / 1.2, 0, 1)));
+      }
+      d.pitches.forEach(function (tief, j) {
+        var m = tief + 12, s = fertig[m] || (fertig[m] = schleife(m, fft)), g = FLAECHE[Math.min(j, 4)];
+        for (var t = a; t < b; t++) {
+          var i = (t + m * 7919) & (SCHLEIFE - 1), v = g * blende[t - a];
+          l[t] += s[0][i] * v; r[t] += s[1][i] * v;
+        }
+      });
+    });
+    stueck.padLevel.forEach(function (p) { spitze = Math.max(spitze, p[1]); });
+    [l, r].forEach(function (x) {
+      var hell = Float32Array.from(x);
+      filtere(filtere(x, tiefpass(520, 0)), tiefpass(1100, 0));
+      filtere(filtere(hell, tiefpass(950, 0)), tiefpass(1900, 0));
+      // Beim Einatmen geht sie auf.
+      for (var t = 0; t < n; t++) { var auf = .75 * kurve[t] / spitze; x[t] = (x[t] * (1 - auf) + hell[t] * auf) * kurve[t] * .08; }
+    });
+    for (t = 0; t < n; t++) raum[t] += (l[t] + r[t]) / 2 * .9 / .55;
+    filtere(l, hochpass(260));
+    filtere(r, hochpass(260));
+    for (t = 0; t < n; t++) { L[t] += l[t]; R[t] += r[t]; }
+  }
+
+  function hall(raum, L, R, handy) {
+    var m = Math.floor(RATE * 3.6), G = 1 << 19, block = G - m, s = 11, i, summe = 0, hr = new Float64Array(G), hi = new Float64Array(G);
+    [hr, hi].forEach(function (d) {
+      for (var l = 0, i = 0; i < m; i++) {
+        var x = i / m;
+        s = s * 16807 % 2147483647;
+        l += (s / 1073741823.5 - 1 - l) * (.55 - .42 * x);
+        d[i] = l * Math.pow(1 - x, 2.6) * Math.min(1, i / 900);
+        summe += d[i] * d[i];
+      }
+    });
+    var mass = .55 * .00125 / Math.max(Math.sqrt(summe / (2 * m)), .000125), fft = fourier(G), n = raum.length;
+    for (i = 0; i < m; i++) { hr[i] *= mass; hi[i] *= mass; }
+    fft(hr, hi, false);
+    var l = new Float32Array(n), r = new Float32Array(n), re = new Float64Array(G), im = new Float64Array(G);
+    for (var pos = 0; pos < n; pos += block) {
+      re.fill(0); im.fill(0);
+      for (i = Math.min(block, n - pos) - 1; i >= 0; i--) re[i] = raum[pos + i];
+      fft(re, im, false);
+      for (i = 0; i < G; i++) { var a = re[i], b = im[i]; re[i] = a * hr[i] - b * hi[i]; im[i] = a * hi[i] + b * hr[i]; }
+      fft(re, im, true);
+      for (i = Math.min(G, n - pos) - 1; i >= 0; i--) { l[pos + i] += re[i]; r[pos + i] += im[i]; }
+    }
+    if (handy) { filtere(l, sanfterHochpass(200)); filtere(r, sanfterHochpass(200)); }
+    for (i = 0; i < n; i++) { L[i] += l[i]; R[i] += r[i]; }
+  }
+
+  /** Hält Spitzen einer Regelkurve ringsum fest und glättet sie (Schritte zu 10 ms). */
+  function glaette(k, halt, weich) {
+    var n = k.length, h = new Float64Array(n), o = new Float64Array(n), w = [], weite = Math.round(4 * weich), summe = 0, i, j;
+    for (i = 0; i < n; i++) for (j = Math.max(0, i - halt / 2); j <= Math.min(n - 1, i + halt / 2); j++) h[i] = Math.max(h[i], k[j]);
+    for (j = -weite; j <= weite; j++) { w.push(Math.exp(-.5 * j * j / (weich * weich))); summe += w[w.length - 1]; }
+    for (i = 0; i < n; i++) { for (j = 0; j < w.length; j++) o[i] += w[j] * h[kl(i + j - weite, 0, n - 1)]; o[i] /= summe; }
+    return o;
+  }
+  function senke(x, teil, db) {
+    for (var i = 0; i < x.length; i++) {
+      var p = i / SCHRITT, k = Math.min(Math.floor(p), db.length - 1), v = db[k] + (db[Math.min(k + 1, db.length - 1)] - db[k]) * (p - k);
+      if (v > 1e-4) x[i] += teil[i] * (Math.pow(10, -v / 20) - 1);
+    }
+  }
+  /** Die unteren Mitten gehen nur zurück, wo sich volle Akkorde aufschaukeln. */
+  function baendige(L, R) {
+    var n = L.length, m = Math.floor(n / SCHRITT) + 1, kraft = new Float64Array(m), k = new Float64Array(m);
+    var teile = [L, R].map(function (x) { var y = Float32Array.from(x); beideWege(y, hochpass(140)); beideWege(y, tiefpass(560, -3.0103)); return y; });
+    for (var i = 0; i < n; i++) { var v = (teile[0][i] + teile[1][i]) / 2; kraft[Math.floor(i / SCHRITT)] += v * v / SCHRITT; }
+    for (i = 0; i < m; i++) {
+      for (var p = 0, j = -2; j <= 2; j++) p += kraft[kl(i + j, 0, m - 1)] / 5;
+      k[i] = kl((10 * Math.log10(p + 1e-12) + 27) * .75, 0, 9);
+    }
+    k = glaette(k, 18, 6);
+    senke(L, teile[0], k);
+    senke(R, teile[1], k);
+  }
+  /** Rechnet mit, wie weit die Membran ausschlägt, und nimmt die Tiefen rechtzeitig zurück. */
+  function schone(L, R) {
+    var n = L.length, m = Math.floor(n / SCHRITT) + 1, hub = new Float64Array(m), k = new Float64Array(m);
+    [L, R].forEach(function (x) {
+      var y = filtere(Float32Array.from(x), pass(820, 1, false));
+      for (var i = 0; i < n; i++) { var j = Math.floor(i / SCHRITT); hub[j] = Math.max(hub[j], Math.abs(y[i]) / .42); }
+    });
+    for (var i = 0; i < m; i++) {
+      for (var g = 0, j = Math.max(0, i - 3); j <= Math.min(m - 1, i + 3); j++) g = Math.max(g, hub[j]);
+      k[i] = kl(20 * Math.log10(g / .26 + 1e-9) * .85, 0, 8);
+    }
+    k = glaette(k, 30, 8.5);
+    [L, R].forEach(function (x) { var y = Float32Array.from(x); beideWege(y, tiefpass(700, -3.0103)); senke(x, y, k); });
+  }
+
+  return function (auftrag) {
+    var stueck = auftrag.stueck, handy = auftrag.handy, n = Math.floor(stueck.length * RATE), i;
+    var L = new Float32Array(n), R = new Float32Array(n), raum = new Float32Array(n), kurve = atemkurve(stueck.padLevel, n);
+    stueck.notes.forEach(function (x) { ton(auftrag.toene, x, L, R, raum); });
+    var b = bett(stueck, handy, n, kurve);
+    var bl = b, br = b;
+    if (handy) { br = Float32Array.from(b); flaeche(stueck, bl, br, raum, kurve); }
+    hall(raum, L, R, handy);
+    for (i = 0; i < n; i++) { L[i] = (L[i] + bl[i]) * 1.03; R[i] = (R[i] + br[i]) * 1.03; }
+    if (handy) {
+      filtere(L, hochpass(170));
+      filtere(R, hochpass(170));
+      baendige(L, R);
+      schone(L, R);
+      for (i = 0; i < n; i++) { L[i] *= 1.42; R[i] *= 1.42; }
+    }
+    return { links: L, rechts: R };
+  };
+}
+</script>
+<script>
 (function () {
   'use strict';
   var deutsch = (navigator.language || '').toLowerCase().indexOf('de') === 0;
@@ -920,99 +1190,75 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
     return w < e ? (1 - Math.cos(Math.PI * w / e)) / 2 : (1 + Math.cos(Math.PI * (w - e) / Klang.EXHALE_S)) / 2;
   }
 
-  // ─── Klang: dieselbe Partitur wie in der App, gespielt vom Browser ───
+  // ─── Klang: dieselbe Partitur und derselbe Rechner wie in der App ───
   // Die Aufnahmen: Tonhöhe, 0 leise, 1 kräftig. Dazwischen wird überblendet.
   var LEISE = [43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 64, 65, 66, 67, 68, 69, 70, 71, 72, 74, 76, 77, 78, 79, 80, 81, 82, 83, 84];
   var KRAEFTIG = [57, 60, 62, 64, 67, 69, 72, 74, 76];
-  var dateien = {}, ctx = null, summe = null, bild = 0, wach = null;
+  // Ob Kopfhörer angeschlossen sind, verrät kein Browser: Telefon und Tablet bekommen die Mischung für den kleinen Lautsprecher.
+  var HANDY = window.matchMedia('(pointer: coarse)').matches;
+  // Am Handy so laut wie in der App.
+  var LAUT = HANDY ? .6 : .85, RATE = 44100;
+  var dateien = {}, musik = null, ctx = null, summe = null, bild = 0, wach = null;
   function aufnahme(p) { return LEISE.reduce(function (a, x) { return Math.abs(x - p) < Math.abs(a - p) ? x : a; }); }
-  function schichten(n) {
-    var b = aufnahme(n.pitch), k = KRAEFTIG.indexOf(b) < 0 ? 0 : KL((n.gain - .47) / .5);
-    return [[b + '_0', 1 - k], [b + '_1', k]].filter(function (x) { return x[1] >= .02; }).map(function (x) { return { datei: x[0], anteil: x[1], tempo: Math.pow(2, (n.pitch - b) / 12) }; });
+  function noten() {
+    var o = [];
+    stueck.notes.forEach(function (n) {
+      o.push({ pitch: n.pitch, basis: aufnahme(n.pitch), at: n.at, gain: n.gain, tone: n.tone, room: n.room, release: n.release });
+      // Der Schimmer eine Oktave höher.
+      if (HANDY && n.pitch + 12 <= 84) o.push({ pitch: n.pitch + 12, basis: aufnahme(n.pitch + 12), at: n.at + .012, gain: n.gain * .12 * (n.pitch < 60 ? 1.15 : 1), tone: 4200, room: 1.875, release: n.release });
+    });
+    return o;
   }
   function hole(name) {
     if (!dateien[name]) {
-      dateien[name] = fetch('toene/' + name + '.mp3').then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); });
+      dateien[name] = fetch('toene/' + name + '.mp3').then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }).then(entpacke);
       dateien[name].catch(function () { delete dateien[name]; });
     }
     return dateien[name];
   }
-  function gebraucht() {
-    var o = {};
-    stueck.notes.forEach(function (n) { schichten(n).forEach(function (s) { o[s.datei] = 1; }); });
-    return Object.keys(o);
-  }
-  function hall(c) {
-    var n = Math.round(c.sampleRate * 3.6), b = c.createBuffer(2, n, c.sampleRate), s = 11;
-    for (var k = 0; k < 2; k++) for (var d = b.getChannelData(k), l = 0, i = 0; i < n; i++) {
-      var x = i / n;
-      s = s * 16807 % 2147483647;
-      l += (s / 1073741823.5 - 1 - l) * (.55 - .42 * x);
-      d[i] = l * Math.pow(1 - x, 2.6) * Math.min(1, i / 900);
-    }
-    var v = c.createConvolver();
-    v.buffer = b;
-    return v;
-  }
-  function plane(c, toene, w0) {
-    var s = c.createGain(), raum = hall(c), nass = c.createGain(), deckel = c.createDynamicsCompressor();
-    nass.gain.value = .55;
-    deckel.threshold.value = -8;
-    deckel.ratio.value = 8;
-    deckel.attack.value = .004;
-    s.connect(deckel);
-    raum.connect(nass).connect(deckel);
-    var aus = c.createGain();
-    deckel.connect(aus).connect(c.destination);
-
-    stueck.notes.forEach(function (n) {
-      var w = w0 + n.at, f = c.createBiquadFilter(), g = c.createGain(), p = c.createStereoPanner(), h = c.createGain();
-      f.type = 'lowpass';
-      f.frequency.value = n.tone;
-      f.Q.value = .3;
-      g.gain.setValueAtTime(n.gain, w);
-      if (n.release !== null && n.release < n.at + 5.2) g.gain.setTargetAtTime(0, Math.max(w + .45, w0 + n.release), .22);
-      p.pan.value = Math.max(-.3, Math.min(.3, (n.pitch - 64) / 50));
-      h.gain.value = n.room;
-      schichten(n).forEach(function (x) {
-        var q = c.createBufferSource(), v = c.createGain();
-        q.buffer = toene[x.datei];
-        q.playbackRate.value = x.tempo;
-        v.gain.value = x.anteil;
-        q.connect(v).connect(f);
-        q.start(w);
-      });
-      f.connect(g).connect(p);
-      p.connect(s);
-      g.connect(h).connect(raum);
+  /** Entschlüsseln ohne Tipp, immer mit 44,1 kHz. */
+  function entpacke(b) {
+    return new Promise(function (ja, nein) {
+      new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, RATE).decodeAudioData(b, function (t) { ja(t.getChannelData(0)); }, nein);
     });
-
-    var pegel = c.createGain(), tief = c.createBiquadFilter();
-    tief.type = 'lowpass';
-    tief.frequency.value = 700;
-    tief.connect(pegel).connect(s);
-    pegel.gain.value = .0001;
-    stueck.padLevel.forEach(function (x, i) { pegel.gain[i ? 'linearRampToValueAtTime' : 'setValueAtTime'](x[1], w0 + x[0]); });
-    stueck.pads.forEach(function (a, i) {
-      var an = w0 + a.from, ab = w0 + a.to, e = c.createGain();
-      e.connect(tief);
-      e.gain.setValueAtTime(i ? 0 : 1, Math.max(0, an - .25));
-      if (i) e.gain.linearRampToValueAtTime(1, an + .55);
-      e.gain.setValueAtTime(1, ab - .25);
-      e.gain.linearRampToValueAtTime(0, ab + .55);
-      a.pitches.forEach(function (m, j) {
-        [-3, 3].forEach(function (d) {
-          var o = c.createOscillator(), v = c.createGain();
-          o.type = j ? 'triangle' : 'sine';
-          o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
-          o.detune.value = d;
-          v.gain.value = [.8, .5, .36, .22, .15][j];
-          o.connect(v).connect(e);
-          o.start(Math.max(0, an - .25));
-          o.stop(ab + .6);
-        });
-      });
+  }
+  /** Mischt nebenher; geht das nicht, rechnet die Seite selbst. */
+  function mische(auftrag) {
+    return new Promise(function (ja, nein) {
+      function selbst() { setTimeout(function () { try { ja(Mischwerk()(auftrag)); } catch (e) { nein(e); } }, 60); }
+      try {
+        var ort = URL.createObjectURL(new Blob(['var rechne = (' + Mischwerk + ')(); onmessage = function (e) { var r = rechne(e.data); postMessage(r, [r.links.buffer, r.rechts.buffer]); };'], { type: 'text/javascript' }));
+        var arbeiter = new Worker(ort);
+        arbeiter.onmessage = function (e) { arbeiter.terminate(); URL.revokeObjectURL(ort); ja(e.data); };
+        arbeiter.onerror = function (e) { e.preventDefault(); arbeiter.terminate(); URL.revokeObjectURL(ort); selbst(); };
+        arbeiter.postMessage(auftrag);
+      } catch (e) { selbst(); }
     });
+  }
+  /** Die fertige Musik des gezeigten Monats; ein Fehler wird beim nächsten Mal neu versucht. */
+  function bereite() {
+    if (musik) return musik;
+    var n = noten(), namen = {}, toene = {}, s = stueck;
+    n.forEach(function (x) {
+      namen[x.basis + '_0'] = 1;
+      if (KRAEFTIG.indexOf(x.basis) >= 0 && x.gain > .47) namen[x.basis + '_1'] = 1;
+    });
+    var m = musik = Promise.all(Object.keys(namen).map(function (name) {
+      return hole(name).then(function (t) { toene[name] = t; });
+    })).then(function () {
+      return mische({ stueck: { length: s.length, notes: n, pads: s.pads, padLevel: s.padLevel }, toene: toene, handy: HANDY });
+    });
+    m.catch(function () { if (musik === m) musik = null; });
+    return m;
+  }
+  function spiele(c, m, w0) {
+    var b = c.createBuffer(2, m.links.length, RATE), q = c.createBufferSource(), aus = c.createGain();
+    b.getChannelData(0).set(m.links);
+    b.getChannelData(1).set(m.rechts);
+    q.buffer = b;
+    aus.gain.value = LAUT;
+    q.connect(aus).connect(c.destination);
+    q.start(w0);
     return aus;
   }
 
@@ -1086,16 +1332,10 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
       }
     }
     takt();
-    var namen = gebraucht(), toene = {};
-    Promise.all(namen.map(function (n) {
-      return hole(n).then(function (b) {
-        // Eine Kopie: Beim Entschlüsseln wird der Speicher geleert.
-        return new Promise(function (ja, nein) { c.decodeAudioData(b.slice(0), ja, nein); });
-      }).then(function (b) { toene[n] = b; });
-    })).then(function () {
+    bereite().then(function (m) {
       if (ctx !== c) return;
       beginn = c.currentTime + Math.max(.15, VOR - (performance.now() - tipp) / 1000);
-      summe = plane(c, toene, beginn);
+      summe = spiele(c, m, beginn);
     }).catch(function () {
       if (ctx !== c) return;
       anhalten();
@@ -1115,6 +1355,7 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
     stopp();
     var l = Klang.readMonthLink(location.hash.replace(/^#/, ''));
     monat = l.ok ? l : null;
+    musik = null;
     gehoert = false;
     if (monat) {
       var d = Klang.daysOfShared(monat);
@@ -1122,8 +1363,8 @@ return { readMonthLink, daysOfShared, compose, score, openEnd, timeOfDayTone, WE
       lang = monat.length * Klang.DAY_S;
       dreht = monat.open ? Klang.openEnd(monat.days[monat.days.length - 1].day) : lang;
       if (monat.pink) document.documentElement.dataset.welt = 'pink'; else delete document.documentElement.dataset.welt;
-      // Schon holen, damit es beim Tipp gleich klingt. Ein Fehler zeigt sich erst dort.
-      gebraucht().forEach(function (n) { hole(n).catch(function () {}); });
+      // Schon mischen, damit es beim Tipp gleich klingt. Ein Fehler zeigt sich erst dort.
+      bereite().catch(function () {});
     }
     $('thema').textContent = monat ? THEMEN[monat.edition][monat.month] : '';
     $('thema').hidden = !monat;
