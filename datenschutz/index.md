@@ -1,6 +1,6 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 26. Dezember 2026
+Stand: 27. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
@@ -29,7 +29,7 @@ Du kannst eine Sicherungsdatei erstellen. Sie enthält alle oben genannten Daten
 
 ## Teilen und verschenken
 
-Wenn du eine Übung teilst, einen Moment verschenkst oder einen Monat aus deinem Klangtagebuch verschickst, steht der Inhalt im Link selbst. Bei einem Monat sind das deine Übungstage mit Klavierton, Dauer, Art der Übung und ungefährer Tageszeit, dazu dein Name, falls du ihn einträgst. Schickst du ein Duett zurück, steht auch der Monat des anderen mit im Link. Die App speichert deine Worte nicht und verschickt nichts von sich aus. Wem du den Link schickst, entscheidest du. Wer ihn hat, kann den Inhalt lesen. Die Webseite liest den Inhalt nur im Browser und bekommt ihn nicht übermittelt. Sie liegt bei GitHub, das beim Aufrufen technische Daten wie die IP-Adresse verarbeitet.
+Wenn du eine Übung teilst, einen Moment verschenkst oder einen Monat aus deinem Klangtagebuch verschickst, steht der Inhalt im Link selbst. Bei einem Monat sind das deine Übungstage mit Klavierton, Dauer, Art der Übung und ungefährer Tageszeit, dazu dein Name, falls du ihn einträgst. Schickst du ein Duett zurück, steht auch der Monat des anderen mit im Link. Verschickst du einen Monat als kleinen Film, entsteht der Film auf deinem Telefon. Darin ist zu sehen und zu hören, an welchen Tagen du geübt hast; dein Name steht nicht im Film. Der Link mit deinem Monat geht als Text dazu. Der fertige Film bleibt nur im Zwischenspeicher der App, bis der nächste entsteht. Die App speichert deine Worte nicht und verschickt nichts von sich aus. Wem du Link oder Film schickst, entscheidest du. Wer den Link hat, kann den Inhalt lesen. Die Webseite liest den Inhalt nur im Browser und bekommt ihn nicht übermittelt. Sie liegt bei GitHub, das beim Aufrufen technische Daten wie die IP-Adresse verarbeitet.
 
 ## Löschen
 

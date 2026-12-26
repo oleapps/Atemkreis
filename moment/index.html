@@ -194,6 +194,8 @@ var Geschenk = (function () {
     : { titel: 'Give someone a moment', erklaert: 'Your words appear while the other person takes three breaths.', textWort: 'Your words', textLeer: 'What would you like to say?', vorschlaege: ['Thinking of you.', 'You can do this.', 'I’m glad you’re here.'], vonWort: 'From (if you like)', vonLeer: 'your name', schick: 'Give', uebrig: '{n} characters left', leer: 'Write a few words or tap a suggestion.', adresse: 'Web addresses don’t work here. Just write a few words.', nachricht: 'Here’s a quiet moment for you:\n{link}', kopf: '{name} is giving you a quiet moment.', kopfOhne: 'Someone is giving you a quiet moment.', ja: 'Accept', dauer: 'Three breaths, half a minute', ein: 'Breathe in', aus: 'Breathe out', von: 'from {name}', vonOhne: 'For you.', zur: 'Give one back', noch: 'Breathe again', ausDer: 'From the app', kopiert: 'Copied. Now you can paste it.', kaputt: 'This gift didn’t arrive in one piece. Please ask for it to be sent again.', selbst: 'Give someone a moment yourself', zurueckWort: 'Back' };
   document.documentElement.lang = deutsch ? 'de' : 'en';
   var $ = function (id) { return document.getElementById(id); };
+  // Emojis immer farbig, nur bei der Anzeige: dieselbe Zeile wie in core/model/emojiText.ts.
+  function farbig(t) { return t.replace(/[\u203C\u2049\u2139\u2194-\u2199\u21A9\u21AA\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u2600-\u2604\u260E\u2611\u2618\u261D\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26B0\u26B1\u26C8\u26CF\u26D1\u26D3\u26E9\u26F0\u26F1\u26F4\u26F7-\u26F9\u2702\u2708\u2709\u270C\u270D\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2763\u2764\u27A1\u2934\u2935\u2B05-\u2B07\u3030\u303D\u3297\u3299\u{1F170}\u{1F171}\u{1F17E}\u{1F17F}\u{1F202}\u{1F237}\u{1F321}\u{1F324}-\u{1F32C}\u{1F336}\u{1F37D}\u{1F396}\u{1F397}\u{1F399}-\u{1F39B}\u{1F39E}\u{1F39F}\u{1F3CB}-\u{1F3CE}\u{1F3D4}-\u{1F3DF}\u{1F3F3}\u{1F3F5}\u{1F3F7}\u{1F43F}\u{1F441}\u{1F4FD}\u{1F549}\u{1F54A}\u{1F56F}\u{1F570}\u{1F573}-\u{1F579}\u{1F587}\u{1F58A}-\u{1F58D}\u{1F590}\u{1F5A5}\u{1F5A8}\u{1F5B1}\u{1F5B2}\u{1F5BC}\u{1F5C2}-\u{1F5C4}\u{1F5D1}-\u{1F5D3}\u{1F5DC}-\u{1F5DE}\u{1F5E1}\u{1F5E3}\u{1F5E8}\u{1F5EF}\u{1F5F3}\u{1F5FA}\u{1F6CB}\u{1F6CD}-\u{1F6CF}\u{1F6E0}-\u{1F6E5}\u{1F6E9}\u{1F6F0}\u{1F6F3}](?![\uFE0E\uFE0F\u{1F3FB}-\u{1F3FF}])/gu, '$&\uFE0F'); }
   // Einsetzen ohne Sonderzeichen: „$&“ in einem Namen bleibt, was es ist.
   function setze(vorlage, was, wert) { return vorlage.split('{' + was + '}').join(wert); }
   ['titel', 'erklaert', 'textWort', 'vonWort', 'schick', 'ja', 'dauer', 'zur', 'noch', 'ausDer', 'selbst', 'zurueckWort'].forEach(function (id) { $(id).textContent = T[id]; });
@@ -301,11 +303,11 @@ var Geschenk = (function () {
     $('start').hidden = !geschenk;
     $('kaputt').hidden = !!geschenk;
     if (!geschenk) sag(T.kaputt, 'h1', 'hinweis');
-    else sag(geschenk.name ? setze(T.kopf, 'name', geschenk.name) : T.kopfOhne, 'h1');
+    else sag(geschenk.name ? setze(T.kopf, 'name', farbig(geschenk.name)) : T.kopfOhne, 'h1');
   }
   function los() {
     halte();
-    spans = geschenk.worte.split(' ').map(function (wort, k) {
+    spans = farbig(geschenk.worte).split(' ').map(function (wort, k) {
       if (k) $('wo').appendChild(document.createTextNode(' '));
       var s = document.createElement('span');
       s.textContent = wort;
@@ -343,8 +345,8 @@ var Geschenk = (function () {
     }
     laeuft = false;
     halteWach(false);
-    $('satz').textContent = geschenk.worte;
-    sag(geschenk.name ? setze(T.von, 'name', geschenk.name) : T.vonOhne, 'p');
+    $('satz').textContent = farbig(geschenk.worte);
+    sag(geschenk.name ? setze(T.von, 'name', farbig(geschenk.name)) : T.vonOhne, 'p');
     $('ende').hidden = $('app').hidden = false;
   }
   window.addEventListener('resize', passeEin);
