@@ -33,7 +33,7 @@
   "image": "https://oleapps.github.io/Atemkreis/icon.png",
   "sameAs": ["https://play.google.com/store/apps/details?id=de.ole.breathing", "https://www.instagram.com/atemkreisapp/", "https://www.youtube.com/@atemkreis"],
   "inLanguage": ["de", "en"],
-  "featureList": ["Sieben geführte Atemübungen, darunter 4-7-8-Atmung und Boxatmung", "Bodyscan und Progressive Muskelentspannung", "Atemmeditation und stille Meditation", "Zwei Traumreisen und Klänge zum Einschlafen", "Eigene Übungen bauen und teilen", "Deutsche Stimmen: Oles eigene Stimme oder eine zweite Stimme", "Info-Blatt zu jeder Übung: So geht’s, Was du merkst, Gut zu wissen, Hintergrund", "Atemtagebuch mit Wochenziel, auf Wunsch mit Gefühl und Notiz", "Widget für den Startbildschirm", "Hell und dunkel, Blau oder Pink", "Kein Konto, keine Werbung, funktioniert offline"],
+  "featureList": ["Sieben geführte Atemübungen, darunter 4-7-8-Atmung und Boxatmung", "Bodyscan und Progressive Muskelentspannung", "Atemmeditation und stille Meditation", "Zwei Traumreisen und Klänge zum Einschlafen", "Eigene Übungen bauen und teilen", "Deutsche Stimmen: Oles eigene Stimme oder eine zweite Stimme", "Info-Blatt zu jeder Übung: So geht’s, Was du merkst, Gut zu wissen, Hintergrund", "Atemtagebuch mit Wochenziel, auf Wunsch mit Gefühl und Notiz", "Klangtagebuch: Aus deinem Monat wird ein eigenes Klavierstück, auch als Duett und als Film", "Widgets für den Startbildschirm", "Hell und dunkel, Blau oder Pink", "Kein Konto, keine Werbung, funktioniert offline"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Organization", "name": "Ole Appworks" }
 }
@@ -126,6 +126,17 @@ body { padding-bottom: 5rem; }
 
 footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+
+/* Klangtagebuch: der Beispielmonat zum Anhören und Drehen */
+.k-feld { background: #0E1825; color: #E8EEF2; border-radius: 1.5rem; margin: 1.5rem -0.5rem 1.5rem; padding: 0 0 1.5rem; text-align: center; overflow: hidden; }
+.k-feld canvas { display: none; width: 100%; aspect-ratio: 1; max-height: 31rem; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.k-feld.da canvas { display: block; }
+.k-thema { color: #9AA9B4; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; margin: 0.25rem 0 0; }
+.k-titel { font-size: 1.45rem; font-weight: 700; line-height: 1.25; margin: 0; }
+.k-zeile { color: #A9B8C3; min-height: 3.3em; margin: 0.25rem 0 0.75rem; padding: 0 0.75rem; white-space: pre-line; }
+.k-feld button { font: inherit; font-weight: 600; background: #7FA7C4; color: #0F161B; border: 0; border-radius: 999px; padding: 0.7rem 1.6rem; min-width: 11rem; cursor: pointer; }
+.k-feld:not(.da), .k-feld:not(.da) + p { display: none; }
+.k-feld button:focus-visible { outline: 3px solid #E8EEF2; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -148,6 +159,25 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <p class="small">Für Android. Ein Tipp, und es geht los.</p>
 </section>
 
+<h2 id="klangtagebuch">Dein Monat wird Musik</h2>
+<p>Jeder Tag, an dem du übst, wird ein Klavierton. Morgens klingt er höher, abends tiefer, und je länger du übst, desto voller wird er. So entsteht im Klangtagebuch aus deinem Monat ein eigenes Stück von etwa 45 Sekunden.</p>
+<div class="k-feld" id="klangkreis" data-ton="klang/beispiel-dezember.mp3">
+  <canvas role="img" aria-label="Ein Beispielmonat aus dem Klangtagebuch: 22 Übungstage im Dezember als leuchtende Töne in einem Kreis"></canvas>
+  <p class="k-thema">HEIMKOMMEN</p>
+  <p class="k-titel">Ein Dezember</p>
+  <p class="k-zeile">Jede Übung ist ein Ton. Jede Pause gehört zur Melodie.</p>
+  <button type="button">Anhören</button>
+</div>
+<p class="small" style="text-align:center">Ein Beispielmonat. Tipp ihn an, oder dreh den Kreis mit dem Finger von Tag zu Tag.</p>
+<dl class="moments">
+  <dt>Die Akkorde sind da. Die Melodie machst du.</dt>
+  <dd>Jeder Monat hat seine eigenen Akkorde. So wie bei dir klingt er nur bei dir. Jeden Klavierton habe ich selbst aufgenommen.</dd>
+  <dt>Zu zweit</dt>
+  <dd>Schick deinen Monat an jemanden. Habt ihr beide geübt, wird daraus ein Duett. An Tagen, an denen ihr beide da wart, leuchtet es golden.</dd>
+  <dt>Zum Zeigen</dt>
+  <dd>Dein Handy macht aus deinem Monat auch einen kleinen Film mit Musik.</dd>
+</dl>
+
 <h2>Atemkreis auf einen Blick</h2>
 <dl class="facts">
   <dt>App</dt><dd>Atemkreis: Meditation &amp; Atmen</dd>
@@ -155,7 +185,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dt>Preis</dt><dd>Kostenlos</dd>
   <dt>Sprachen</dt><dd>Deutsch und Englisch</dd>
   <dt>Inhalt</dt><dd>Sieben Atemübungen, Atemmeditation, stille Meditation, Bodyscan, Progressive Muskelentspannung, zwei Traumreisen und Klänge</dd>
-  <dt>Extras</dt><dd>Info-Blatt zu jeder Übung, Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Widget für den Startbildschirm, hell und dunkel, Blau oder Pink</dd>
+  <dt>Extras</dt><dd>Info-Blatt zu jeder Übung, Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Klangtagebuch, Widgets für den Startbildschirm, hell und dunkel, Blau oder Pink</dd>
   <dt>Ohne</dt><dd>Konto, Werbung und Druck. Funktioniert offline.</dd>
   <dt>Von</dt><dd>Ole Appworks</dd>
 </dl>
@@ -229,7 +259,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 <p>Du möchtest keine Stimme? Dann läuft die Übung auch nur mit Atemgeräuschen, Tönen oder dem Kreis.</p>
 
 <h2>Über Atemkreis</h2>
-<p>Ich bin Ole, und Atemkreis ist mein Herzensprojekt. Ich wollte die App haben, die ich mir selbst immer gewünscht habe: ruhig, übersichtlich und mit viel Führung. Darin stecken rund 600 Stunden Arbeit.</p>
+<p>Ich bin Ole, und Atemkreis ist mein Herzensprojekt. Ich wollte die App haben, die ich mir selbst immer gewünscht habe: ruhig, übersichtlich und mit viel Führung. Ich mache gerne Musik, erzähle gerne Geschichten und mag Meditation. In dieser App kommt das alles zusammen.</p>
 <p>Atemgeräusche, Klangzeichen und die Übungen habe ich selbst aufgenommen und eingesprochen. Ich habe KI als Werkzeug benutzt, um diese App ins Leben zu rufen. Wie sie aussieht, was sie sagt und wie sie sich anfühlt, habe ich entschieden.</p>
 
 <h2>Videos</h2>
@@ -285,6 +315,10 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <p>Ja. Du stellst Atemzüge, Haltezeiten, Runden und Tempo selbst ein und kannst deine Übungen mit anderen teilen.</p>
 </details>
 <details>
+  <summary>Was ist das Klangtagebuch?</summary>
+  <p>Jeder Tag mit einer Übung wird ein Klavierton, jeder Monat ein eigenes Stück von etwa 45 Sekunden. Du findest es im Atemtagebuch und kannst es anhören, als Film zeigen oder jemanden zu einem Duett einladen. Es entsteht auf deinem Handy.</p>
+</details>
+<details>
   <summary>Läuft die App bei gesperrtem Bildschirm weiter?</summary>
   <p>Ja. Du kannst über die Benachrichtigung oder die Taste an deinem Kopfhörer pausieren und weitermachen.</p>
 </details>
@@ -315,5 +349,6 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   new IntersectionObserver(function (e) { bar.classList.toggle("hide", e[0].isIntersecting); }).observe(hero);
 })();
 </script>
+<script src="klangkreis.js"></script>
 </body>
 </html>

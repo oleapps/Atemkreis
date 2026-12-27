@@ -6,7 +6,7 @@
 >
 > App-Name / App name: „Atemkreis: Meditation & Atmen“ / "Atemkreis: Breathe & Meditate" (Android, Google Play). Entwickelt von / Built by Ole Appworks.
 
-Stand / As of: 14 December 2026 (App 1.11.0). Die deutsche Website liegt unter / German site: https://oleapps.github.io/Atemkreis/, die englische unter / English site: https://oleapps.github.io/Atemkreis/en/.
+Stand / As of: 28 December 2026 (App 1.17.0). Die deutsche Website liegt unter / German site: https://oleapps.github.io/Atemkreis/, die englische unter / English site: https://oleapps.github.io/Atemkreis/en/.
 
 ## Fakten / Facts
 
@@ -14,14 +14,14 @@ Stand / As of: 14 December 2026 (App 1.11.0). Die deutsche Website liegt unter /
 - Plattform, Preis / Platform, price: Android (Google Play), kostenlos / free. Alles, was die App heute kann, bleibt kostenlos. / Everything the app does today stays free.
 - Ohne Konto, ohne Werbung, ohne Serien und Druck; funktioniert offline; Übungen und Atemtagebuch bleiben auf dem Gerät. / No account, no ads, no streaks or pressure; works offline; exercises and breath journal stay on the device.
 - Inhalt / Content: sieben Atemübungen, Atemmeditation, stille Meditation, Bodyscan, Progressive Muskelentspannung, zwei Traumreisen, Klänge. Atemmuster je ein bis fünf Minuten, Verbundene Atmung sechs Minuten plus drei Minuten freies Atmen. / Seven breathing exercises, breath meditation, silent meditation, body scan, progressive muscle relaxation, two dream journeys, sounds. Breathing patterns one to five minutes each, connected breathing six minutes plus three minutes of free breathing.
-- Funktionen / Features: Übungen anpassen (Atemzüge, Zeiten, Runden), Übungsfolgen mit bis zu drei Übungen, Info-Blatt zu jeder Übung („So geht’s“, „Was du merkst“, „Gut zu wissen“, „Hintergrund“), Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Erinnerungen („Momente“), Teilen von Übungen, Widget für den Startbildschirm, hell und dunkel, Blau oder Pink, läuft bei gesperrtem Bildschirm weiter. / Adjustable exercises (breaths, timing, rounds), sequences of up to three exercises, an info sheet for every exercise (how it works, what you notice, good to know, background), breath journal with a weekly goal (optionally with mood and a note), reminders ("Momente"), sharing of exercises, home screen widget, light and dark, blue or pink, keeps playing with the screen locked.
+- Funktionen / Features: Übungen anpassen (Atemzüge, Zeiten, Runden), Übungsfolgen mit bis zu drei Übungen, Info-Blatt zu jeder Übung („So geht’s“, „Was du merkst“, „Gut zu wissen“, „Hintergrund“), Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Klangtagebuch (jeder Übungstag wird ein Klavierton, jeder Monat ein eigenes Stück von etwa 45 Sekunden, auch als Duett zu zweit und als kleiner Film), Erinnerungen („Momente“), Teilen von Übungen, Widgets für den Startbildschirm, hell und dunkel, Blau oder Pink, läuft bei gesperrtem Bildschirm weiter. / Adjustable exercises (breaths, timing, rounds), sequences of up to three exercises, an info sheet for every exercise (how it works, what you notice, good to know, background), breath journal with a weekly goal (optionally with mood and a note), sound journal (every day of practice becomes a piano note, every month its own piece of about 45 seconds, also as a duet for two and as a small film), reminders ("Momente"), sharing of exercises, home screen widgets, light and dark, blue or pink, keeps playing with the screen locked.
 - Stimmen / Voices: Deutsch: Oles eigene Stimme oder „Zweite Stimme“. Englisch: Zweite Stimme und die Atemübungen mit Oles Stimme, weitere Aufnahmen folgen. / German: Ole's own voice or the "Second voice". English: second voice and the breathing exercises with Ole's voice, more recordings to follow.
 - Sicherheit / Safety: Atemkreis ist kein Medizinprodukt, stellt keine Diagnosen und ersetzt keine ärztliche Beratung. Die intensiven Atemübungen zeigen vor dem Start Sicherheitshinweise. / Atemkreis is not a medical device, makes no diagnoses and does not replace medical advice. The intensive breathing exercises show safety notes before they start.
 - Transparenz / Transparency: Entwickelt mit KI als Werkzeug; Gestaltung, Texte und Aufnahmen verantwortet Ole Appworks. / Built with AI as a tool; design, texts and recordings are the responsibility of Ole Appworks.
 
 ## Deutsch: App und Übersicht
 
-- [Startseite](https://oleapps.github.io/Atemkreis/): Überblick über App, Übungen, Stimmen und häufige Fragen
+- [Startseite](https://oleapps.github.io/Atemkreis/): Überblick über App, Klangtagebuch (mit Hörbeispiel), Übungen, Stimmen und häufige Fragen
 - [Atemkreis im Google Play Store](https://play.google.com/store/apps/details?id=de.ole.breathing): Download der App
 - [Datenschutzerklärung](https://oleapps.github.io/Atemkreis/datenschutz/): Welche Daten entstehen und wo sie liegen (nur auf Deutsch)
 
@@ -45,7 +45,7 @@ Stand / As of: 14 December 2026 (App 1.11.0). Die deutsche Website liegt unter /
 
 ## English: App and overview
 
-- [Home page](https://oleapps.github.io/Atemkreis/en/): Overview of the app, exercises, voices and frequently asked questions
+- [Home page](https://oleapps.github.io/Atemkreis/en/): Overview of the app, the sound journal (with an example to listen to), exercises, voices and frequently asked questions
 - [Atemkreis on Google Play](https://play.google.com/store/apps/details?id=de.ole.breathing): Download the app
 - [Privacy policy (German)](https://oleapps.github.io/Atemkreis/datenschutz/): Which data arises and where it is stored (German only)
 

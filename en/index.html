@@ -33,7 +33,7 @@
   "image": "https://oleapps.github.io/Atemkreis/icon.png",
   "sameAs": ["https://play.google.com/store/apps/details?id=de.ole.breathing", "https://www.instagram.com/atemkreisapp/", "https://www.youtube.com/@atemkreis"],
   "inLanguage": ["en", "de"],
-  "featureList": ["Seven guided breathing exercises, including 4-7-8 Breathing and Box Breathing", "Body Scan and Progressive Muscle Relaxation", "Breath meditation and silent meditation", "Two dream journeys and sounds for sleep", "Build and share your own exercises", "An info sheet for every exercise: how it works, what you notice, good to know, background", "Breath journal with a weekly goal, optionally with mood and a note", "Home screen widget", "Light and dark, blue or pink", "No account, no ads, works offline"],
+  "featureList": ["Seven guided breathing exercises, including 4-7-8 Breathing and Box Breathing", "Body Scan and Progressive Muscle Relaxation", "Breath meditation and silent meditation", "Two dream journeys and sounds for sleep", "Build and share your own exercises", "An info sheet for every exercise: how it works, what you notice, good to know, background", "Breath journal with a weekly goal, optionally with mood and a note", "Sound journal: your month becomes its own piano piece, also as a duet and as a film", "Home screen widgets", "Light and dark, blue or pink", "No account, no ads, works offline"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Organization", "name": "Ole Appworks" }
 }
@@ -126,6 +126,17 @@ body { padding-bottom: 5rem; }
 
 footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+
+/* Klangtagebuch: der Beispielmonat zum Anhören und Drehen */
+.k-feld { background: #0E1825; color: #E8EEF2; border-radius: 1.5rem; margin: 1.5rem -0.5rem 1.5rem; padding: 0 0 1.5rem; text-align: center; overflow: hidden; }
+.k-feld canvas { display: none; width: 100%; aspect-ratio: 1; max-height: 31rem; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.k-feld.da canvas { display: block; }
+.k-thema { color: #9AA9B4; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; margin: 0.25rem 0 0; }
+.k-titel { font-size: 1.45rem; font-weight: 700; line-height: 1.25; margin: 0; }
+.k-zeile { color: #A9B8C3; min-height: 3.3em; margin: 0.25rem 0 0.75rem; padding: 0 0.75rem; white-space: pre-line; }
+.k-feld button { font: inherit; font-weight: 600; background: #7FA7C4; color: #0F161B; border: 0; border-radius: 999px; padding: 0.7rem 1.6rem; min-width: 11rem; cursor: pointer; }
+.k-feld:not(.da), .k-feld:not(.da) + p { display: none; }
+.k-feld button:focus-visible { outline: 3px solid #E8EEF2; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -148,6 +159,25 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <p class="small">For Android. One tap and you start.</p>
 </section>
 
+<h2 id="sound-journal">Your month becomes music</h2>
+<p>Every day you practise becomes a piano note. In the morning it sounds higher, in the evening lower, and the longer you practise, the fuller it becomes. In the sound journal, your month turns into its own piece of about 45 seconds.</p>
+<div class="k-feld" id="klangkreis" data-ton="../klang/beispiel-dezember.mp3">
+  <canvas role="img" aria-label="An example month from the sound journal: 22 days of practice in December as glowing notes in a circle"></canvas>
+  <p class="k-thema">COMING HOME</p>
+  <p class="k-titel">A December</p>
+  <p class="k-zeile">Every exercise is a note. Every pause is part of the melody.</p>
+  <button type="button">Listen</button>
+</div>
+<p class="small" style="text-align:center">An example month. Tap it, or turn the circle with your finger from day to day.</p>
+<dl class="moments">
+  <dt>The chords are there. You make the melody.</dt>
+  <dd>Every month has its own chords. No one else’s month sounds like yours. I recorded every piano note myself.</dd>
+  <dt>For two</dt>
+  <dd>Send your month to someone. If you’ve both practised, it becomes a duet. The days you were both there light up in gold.</dd>
+  <dt>To show</dt>
+  <dd>Your phone can also turn your month into a small film with music.</dd>
+</dl>
+
 <h2>Atemkreis at a glance</h2>
 <dl class="facts">
   <dt>App</dt><dd>Atemkreis: Breathe &amp; Meditate</dd>
@@ -155,7 +185,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dt>Price</dt><dd>Free</dd>
   <dt>Languages</dt><dd>English and German</dd>
   <dt>Inside</dt><dd>Seven breathing exercises, breath meditation, silent meditation, body scan, Progressive Muscle Relaxation, two dream journeys and sounds</dd>
-  <dt>Extras</dt><dd>An info sheet for every exercise, a breath journal with a weekly goal (optionally with mood and a note), a home screen widget, light and dark, blue or pink</dd>
+  <dt>Extras</dt><dd>An info sheet for every exercise, a breath journal with a weekly goal (optionally with mood and a note), a sound journal, home screen widgets, light and dark, blue or pink</dd>
   <dt>Without</dt><dd>Account, ads and pressure. Works offline.</dd>
   <dt>By</dt><dd>Ole Appworks</dd>
 </dl>
@@ -229,7 +259,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 <p>You do not want a voice? Then the exercise also works with just breath sounds, tones or the circle.</p>
 
 <h2>About Atemkreis</h2>
-<p>I’m Ole, and Atemkreis is my passion project. I wanted the app I always wished I had: calm, clear and with plenty of guidance. It holds about 600 hours of work.</p>
+<p>I’m Ole, and Atemkreis is my passion project. I wanted the app I always wished I had: calm, clear and with plenty of guidance. I love making music, telling stories and meditating. This app brings it all together.</p>
 <p>I recorded the breath sounds, the tones and the exercises myself. I used AI as a tool to bring this app to life. How it looks, what it says and how it feels, I decided myself.</p>
 
 <h2>Videos</h2>
@@ -285,6 +315,10 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <p>Yes. You set breaths, hold times, rounds and tempo yourself and can share your exercises with others.</p>
 </details>
 <details>
+  <summary>What is the sound journal?</summary>
+  <p>Every day with an exercise becomes a piano note, every month its own piece of about 45 seconds. You find it in the breath journal, where you can listen, show it as a film or invite someone to a duet. It is made on your phone.</p>
+</details>
+<details>
   <summary>Does the app keep going with the screen locked?</summary>
   <p>Yes. You can pause and resume from the notification or with your headphone button.</p>
 </details>
@@ -315,5 +349,6 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   new IntersectionObserver(function (e) { bar.classList.toggle("hide", e[0].isIntersecting); }).observe(hero);
 })();
 </script>
+<script src="../klangkreis.js"></script>
 </body>
 </html>
