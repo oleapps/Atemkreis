@@ -33,7 +33,7 @@
   "image": "https://oleapps.github.io/Atemkreis/icon.png",
   "sameAs": ["https://play.google.com/store/apps/details?id=de.ole.breathing", "https://www.instagram.com/atemkreisapp/", "https://www.youtube.com/@atemkreis"],
   "inLanguage": ["de", "en"],
-  "featureList": ["Sieben geführte Atemübungen, darunter 4-7-8-Atmung und Boxatmung", "Bodyscan und Progressive Muskelentspannung", "Atemmeditation und stille Meditation", "Zwei Traumreisen und Klänge zum Einschlafen", "Eigene Übungen bauen und teilen", "Deutsche Stimmen: Oles eigene Stimme oder eine zweite Stimme", "Info-Blatt zu jeder Übung: So geht’s, Was du merkst, Gut zu wissen, Hintergrund", "Atemtagebuch mit Wochenziel, auf Wunsch mit Gefühl und Notiz", "Klangtagebuch: Aus deinem Monat wird ein eigenes Klavierstück, auch als Duett und als Film", "Widgets für den Startbildschirm", "Hell und dunkel, Blau oder Pink", "Kein Konto, keine Werbung, funktioniert offline"],
+  "featureList": ["Sieben geführte Atemübungen, darunter 4-7-8-Atmung und Boxatmung", "Bodyscan und Progressive Muskelentspannung", "Atemmeditation und stille Meditation", "Zwei Traumreisen und Klänge zum Einschlafen", "Eigene Übungen bauen und teilen", "Deutsche Stimmen: Oles eigene Stimme oder eine zweite Stimme", "Info-Blatt zu jeder Übung: So geht’s, Was du merkst, Gut zu wissen, Hintergrund", "Atemtagebuch mit Wochenziel, auf Wunsch mit Gefühl und Notiz", "Klangtagebuch: Aus deinem Monat wird ein eigenes Klavierstück, auch als Duett und als Film", "Herz im Kreis: Der Atemkreis leuchtet mit einer verbundenen Uhr im eigenen Herzschlag (ab Version 1.20)", "Widgets für den Startbildschirm", "Hell und dunkel, Blau oder Pink", "Kein Konto, keine Werbung, funktioniert offline"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Organization", "name": "Ole Appworks" }
 }
@@ -73,7 +73,7 @@ body {
 }
 .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
 h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
-h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 0.6rem; }
+h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 0.6rem; text-wrap: balance; }
 h2 { font-size: 1.6rem; margin: 3.25rem 0 0.75rem; }
 h3 { font-size: 1.05rem; margin: 2rem 0 0.25rem; }
 p { margin: 0 0 1rem; }
@@ -95,7 +95,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline
 .group p { color: var(--muted); margin: 0 0 0.5rem; }
 .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
-.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; }
+.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; max-width: 48%; }
 
 .trust { border-left: 4px solid var(--ring); padding: 0.25rem 0 0.25rem 1.1rem; margin: 3.25rem 0 0; }
 .trust p { margin: 0 0 0.35rem; font-weight: 600; }
@@ -137,6 +137,14 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 .k-feld button { font: inherit; font-weight: 600; background: #7FA7C4; color: #0F161B; border: 0; border-radius: 999px; padding: 0.7rem 1.6rem; min-width: 11rem; cursor: pointer; }
 .k-feld:not(.da), .k-feld:not(.da) + p { display: none; }
 .k-feld button:focus-visible { outline: 3px solid #E8EEF2; outline-offset: 3px; }
+
+/* Herz im Kreis: der Kreis leuchtet im Herzschlag */
+.herz { display: block; width: 13.5rem; height: 13.5rem; margin: 1.5rem auto 1.25rem; }
+.herz .licht { transform-origin: 100px 100px; animation: herz 0.97s ease-out infinite; }
+.herz .welle { transform-origin: 100px 100px; animation: welle 0.97s ease-out infinite; }
+@keyframes herz { 0% { opacity: 0.12; } 14% { opacity: 1; } 100% { opacity: 0.12; } }
+@keyframes welle { 0% { opacity: 0; transform: scale(0.94); } 14% { opacity: 0.85; } 100% { opacity: 0; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .herz .licht, .herz .welle { animation: none; opacity: 0.6; } }
 </style>
 </head>
 <body>
@@ -178,6 +186,23 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dd>Dein Handy macht aus deinem Monat auch einen kleinen Film mit Musik.</dd>
 </dl>
 
+<h2 id="herz-im-kreis">Dein Herz im Kreis</h2>
+<p>Verbinde deine Uhr, und der Atemkreis leuchtet in deinem Herzschlag. Du siehst dein Herz als sanftes Licht, während du atmest. Bei der Intensiven Atemtechnik wartet es auf den Atemhalt: Wenn alles still wird, leuchtet nur noch dein Herz.</p>
+<svg class="herz" viewBox="0 0 200 200" role="img" aria-label="Der Atemkreis leuchtet im Takt eines Herzschlags">
+  <defs><radialGradient id="herzlicht"><stop offset="0.62" stop-color="#D4588A" stop-opacity="0"/><stop offset="0.86" stop-color="#D4588A" stop-opacity="0.62"/><stop offset="1" stop-color="#D4588A" stop-opacity="0.3"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="var(--ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="540 38" transform="rotate(-78.2 100 100)"/>
+  <circle cx="100" cy="100" r="66" fill="var(--core)"/>
+  <circle class="licht" cx="100" cy="100" r="76" fill="url(#herzlicht)"/>
+  <circle class="welle" cx="100" cy="100" r="72" fill="none" stroke="#E58BB0" stroke-width="2"/>
+</svg>
+<dl class="moments">
+  <dt>Nur Licht, keine Zahl</dt>
+  <dd>Es gibt kein Ziel und keine Bewertung. Du schaust einfach zu.</dd>
+  <dt>Dein Puls gehört dir</dt>
+  <dd>Er bleibt auf deinem Handy und wird nicht gespeichert.</dd>
+</dl>
+<p class="small">Ab Version 1.20, für Uhren, Armbänder und Brustgurte, die ihren Puls per Bluetooth senden. Ohne Uhr bleibt alles, wie du es kennst.</p>
+
 <h2>Atemkreis auf einen Blick</h2>
 <dl class="facts">
   <dt>App</dt><dd>Atemkreis: Meditation &amp; Atmen</dd>
@@ -185,7 +210,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dt>Preis</dt><dd>Kostenlos</dd>
   <dt>Sprachen</dt><dd>Deutsch und Englisch</dd>
   <dt>Inhalt</dt><dd>Sieben Atemübungen, Atemmeditation, stille Meditation, Bodyscan, Progressive Muskelentspannung, zwei Traumreisen und Klänge</dd>
-  <dt>Extras</dt><dd>Info-Blatt zu jeder Übung, Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Klangtagebuch, Widgets für den Startbildschirm, hell und dunkel, Blau oder Pink</dd>
+  <dt>Extras</dt><dd>Info-Blatt zu jeder Übung, Atemtagebuch mit Wochenziel (auf Wunsch mit Gefühl und Notiz), Klangtagebuch, Herz im Kreis mit deiner Uhr (ab Version 1.20), Widgets für den Startbildschirm, hell und dunkel, Blau oder Pink</dd>
   <dt>Ohne</dt><dd>Konto, Werbung und Druck. Funktioniert offline.</dd>
   <dt>Von</dt><dd>Ole Appworks</dd>
 </dl>
@@ -317,6 +342,10 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 <details>
   <summary>Was ist das Klangtagebuch?</summary>
   <p>Jeder Tag mit einer Übung wird ein Klavierton, jeder Monat ein eigenes Stück von etwa 45 Sekunden. Du findest es im Atemtagebuch und kannst es anhören, als Film zeigen oder jemanden zu einem Duett einladen. Es entsteht auf deinem Handy.</p>
+</details>
+<details>
+  <summary>Kann ich meine Uhr verbinden?</summary>
+  <p>Ja, ab Version 1.20. Das geht mit Uhren, Armbändern und Brustgurten, die ihren Puls per Bluetooth senden. Das Licht siehst du bei den Atemübungen. Schalte das Senden der Herzfrequenz zuerst an deiner Uhr ein und tippe dann in den Einstellungen von Atemkreis auf „Uhr verbinden“. Samsung-Uhren brauchen dafür im Moment noch eine zusätzliche App. Dein Puls bleibt auf deinem Handy.</p>
 </details>
 <details>
   <summary>Läuft die App bei gesperrtem Bildschirm weiter?</summary>

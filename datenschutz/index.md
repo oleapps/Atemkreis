@@ -1,12 +1,12 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 27. Dezember 2026
+Stand: 28. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
 ## Welche Daten entstehen
 
-Beim Benutzen der App entstehen auf deinem Telefon sechs Dinge:
+Beim Benutzen der App entstehen auf deinem Telefon diese Dinge:
 
 * **Deine Einstellungen** — Erscheinungsbild, Sprache, Lautstärken, welche Klangkulisse gewählt ist, ob Stimme, Klangzeichen und Vibration an sind, wie du die einzelnen Übungen eingestellt hast und welche Routine der Startknopf zuletzt trug. Dazu dein Wochenziel (wie viele Tage pro Woche, oder kein Ziel) und ob „Gefühl festhalten“ eingeschaltet ist.
 * **Deine eigenen Routinen** — der Name, den du vergibst, und die Zeiten, die du einstellst.
@@ -14,10 +14,21 @@ Beim Benutzen der App entstehen auf deinem Telefon sechs Dinge:
 * **Deine Flaschenpost**, falls du eine schreibst — deine Worte (höchstens 140 Zeichen), wann du sie geschrieben hast und wann sie wieder auftaucht.
 * **Dein Atemtagebuch** — je Übung: Zeitpunkt, Dauer, Anzahl der Atemzüge, die längste gehaltene Phase, welche Routine es war und ob du sie zu Ende gebracht oder abgebrochen hast. Wenn du „Gefühl festhalten“ einschaltest (ab Werk aus), kommen je Übung deine Einschätzung („Nicht so gut“, „Geht so“ oder „Gut“) und, falls du eine schreibst, eine kurze Notiz von höchstens 280 Zeichen dazu.
 * **Bewertungsanfragen** — die Zeitpunkte, zu denen die App dich um eine Bewertung gebeten hat (höchstens zwei), damit sie nicht öfter fragt.
+* **Deine Uhr**, falls du eine verbindest (ab Version 1.20) — ihr Name, ihre Bluetooth-Kennung, ob sie gekoppelt sein muss und ob „Herz im Kreis“ eingeschaltet ist. Dein Puls wird nicht gespeichert.
 
 ## Wo diese Daten liegen
 
 Ausschließlich auf deinem Telefon, im privaten Speicherbereich der App. Sie werden nicht übertragen, nicht ausgewertet und nicht an Dritte weitergegeben. Ich habe keinen Zugriff darauf.
+
+## Deine Uhr und dein Puls
+
+Ab Version 1.20 kannst du eine Uhr, ein Armband oder einen Brustgurt verbinden. Dann leuchtet der Atemkreis in deinem Herzschlag. Das ist freiwillig und ab Werk aus.
+
+* Dein Puls kommt per Bluetooth direkt von deiner Uhr auf dein Telefon, nur während einer Übung, in der das Licht vorkommt, und solange du die Zeile „Uhr und Herz“ in den Einstellungen offen hast.
+* Die App macht daraus nur das Licht im Kreis. Der Puls wird nicht gespeichert, nicht als Zahl gezeigt, nicht ausgewertet und nicht weitergegeben.
+* Mit „Trennen“ in den Einstellungen vergisst die App deine Uhr. Hat Android die Uhr beim Verbinden gekoppelt, kannst du diese Kopplung in den Bluetooth-Einstellungen deines Telefons entfernen.
+
+Was deine Uhr selbst speichert, regelt ihr Hersteller.
 
 ## Bewertung bei Google Play
 
@@ -25,7 +36,7 @@ Die App kann dir höchstens zweimal das Bewertungsfenster von Google Play anzeig
 
 ## Sicherungskopien
 
-Du kannst eine Sicherungsdatei erstellen. Sie enthält alle oben genannten Daten, auch deine Einschätzungen und Notizen. Wohin sie gespeichert und ob sie weitergegeben wird, entscheidest allein du. Die App verschickt sie nicht von sich aus.
+Du kannst eine Sicherungsdatei erstellen. Sie enthält die oben genannten Daten, auch deine Einschätzungen und Notizen. Deine Uhr steht nicht darin. Wohin sie gespeichert und ob sie weitergegeben wird, entscheidest allein du. Die App verschickt sie nicht von sich aus.
 
 ## Teilen und verschenken
 
@@ -45,6 +56,7 @@ Die App fordert diese Berechtigungen an:
 * **Benachrichtigungen** — für die Erinnerungen deiner Momente und die Anzeige während einer laufenden Übung.
 * **Start nach dem Einschalten** — damit deine Momente nach einem Neustart des Telefons wieder eingeplant werden.
 * **Netzwerkzustand abfragen** — stammt aus der verwendeten Medienbibliothek. Es erlaubt nur zu sehen, ob eine Verbindung besteht; Daten senden oder empfangen kann es nicht.
+* **Geräte in der Nähe (Bluetooth)**, ab Version 1.20 — um sich mit deiner Uhr zu verbinden. Android fragt dich erst danach, wenn du in den Einstellungen nach einer Uhr suchst. Deinen Standort fragt die App nicht ab.
 
 Dazu kommt ein technischer Eintrag, den die verwendeten Android-Bausteine selbst anlegen, um ihre internen Meldungen vor anderen Apps abzuschirmen. Er gibt keinen Zugriff auf irgendetwas.
 

@@ -33,7 +33,7 @@
   "image": "https://oleapps.github.io/Atemkreis/icon.png",
   "sameAs": ["https://play.google.com/store/apps/details?id=de.ole.breathing", "https://www.instagram.com/atemkreisapp/", "https://www.youtube.com/@atemkreis"],
   "inLanguage": ["en", "de"],
-  "featureList": ["Seven guided breathing exercises, including 4-7-8 Breathing and Box Breathing", "Body Scan and Progressive Muscle Relaxation", "Breath meditation and silent meditation", "Two dream journeys and sounds for sleep", "Build and share your own exercises", "An info sheet for every exercise: how it works, what you notice, good to know, background", "Breath journal with a weekly goal, optionally with mood and a note", "Sound journal: your month becomes its own piano piece, also as a duet and as a film", "Home screen widgets", "Light and dark, blue or pink", "No account, no ads, works offline"],
+  "featureList": ["Seven guided breathing exercises, including 4-7-8 Breathing and Box Breathing", "Body Scan and Progressive Muscle Relaxation", "Breath meditation and silent meditation", "Two dream journeys and sounds for sleep", "Build and share your own exercises", "An info sheet for every exercise: how it works, what you notice, good to know, background", "Breath journal with a weekly goal, optionally with mood and a note", "Sound journal: your month becomes its own piano piece, also as a duet and as a film", "Heart in the circle: with a connected watch, the breathing circle glows with your heartbeat (from version 1.20)", "Home screen widgets", "Light and dark, blue or pink", "No account, no ads, works offline"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "author": { "@type": "Organization", "name": "Ole Appworks" }
 }
@@ -73,7 +73,7 @@ body {
 }
 .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
 h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
-h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 0.6rem; }
+h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0 0 0.6rem; text-wrap: balance; }
 h2 { font-size: 1.6rem; margin: 3.25rem 0 0.75rem; }
 h3 { font-size: 1.05rem; margin: 2rem 0 0.25rem; }
 p { margin: 0 0 1rem; }
@@ -95,7 +95,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline
 .group p { color: var(--muted); margin: 0 0 0.5rem; }
 .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
-.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; }
+.list span:last-child { color: var(--muted); text-align: right; flex-shrink: 0; max-width: 48%; }
 
 .trust { border-left: 4px solid var(--ring); padding: 0.25rem 0 0.25rem 1.1rem; margin: 3.25rem 0 0; }
 .trust p { margin: 0 0 0.35rem; font-weight: 600; }
@@ -137,6 +137,14 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 .k-feld button { font: inherit; font-weight: 600; background: #7FA7C4; color: #0F161B; border: 0; border-radius: 999px; padding: 0.7rem 1.6rem; min-width: 11rem; cursor: pointer; }
 .k-feld:not(.da), .k-feld:not(.da) + p { display: none; }
 .k-feld button:focus-visible { outline: 3px solid #E8EEF2; outline-offset: 3px; }
+
+/* Herz im Kreis: der Kreis leuchtet im Herzschlag */
+.herz { display: block; width: 13.5rem; height: 13.5rem; margin: 1.5rem auto 1.25rem; }
+.herz .licht { transform-origin: 100px 100px; animation: herz 0.97s ease-out infinite; }
+.herz .welle { transform-origin: 100px 100px; animation: welle 0.97s ease-out infinite; }
+@keyframes herz { 0% { opacity: 0.12; } 14% { opacity: 1; } 100% { opacity: 0.12; } }
+@keyframes welle { 0% { opacity: 0; transform: scale(0.94); } 14% { opacity: 0.85; } 100% { opacity: 0; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .herz .licht, .herz .welle { animation: none; opacity: 0.6; } }
 </style>
 </head>
 <body>
@@ -178,6 +186,23 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dd>Your phone can also turn your month into a small film with music.</dd>
 </dl>
 
+<h2 id="heart-in-the-circle">Your heart in the circle</h2>
+<p>Connect your watch, and the breathing circle glows with your heartbeat. You see your heart as a soft light while you breathe. In Intensive Breathwork it waits for the breath hold: when everything goes quiet, only your heart is glowing.</p>
+<svg class="herz" viewBox="0 0 200 200" role="img" aria-label="The breathing circle glowing in time with a heartbeat">
+  <defs><radialGradient id="herzlicht"><stop offset="0.62" stop-color="#D4588A" stop-opacity="0"/><stop offset="0.86" stop-color="#D4588A" stop-opacity="0.62"/><stop offset="1" stop-color="#D4588A" stop-opacity="0.3"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="var(--ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="540 38" transform="rotate(-78.2 100 100)"/>
+  <circle cx="100" cy="100" r="66" fill="var(--core)"/>
+  <circle class="licht" cx="100" cy="100" r="76" fill="url(#herzlicht)"/>
+  <circle class="welle" cx="100" cy="100" r="72" fill="none" stroke="#E58BB0" stroke-width="2"/>
+</svg>
+<dl class="moments">
+  <dt>Just light, no numbers</dt>
+  <dd>There is no goal and no score. You simply watch.</dd>
+  <dt>Your pulse is yours</dt>
+  <dd>It stays on your phone and is never stored.</dd>
+</dl>
+<p class="small">From version 1.20, for watches, bands and chest straps that share your heart rate over Bluetooth. Without a watch, everything stays the way you know it.</p>
+
 <h2>Atemkreis at a glance</h2>
 <dl class="facts">
   <dt>App</dt><dd>Atemkreis: Breathe &amp; Meditate</dd>
@@ -185,7 +210,7 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
   <dt>Price</dt><dd>Free</dd>
   <dt>Languages</dt><dd>English and German</dd>
   <dt>Inside</dt><dd>Seven breathing exercises, breath meditation, silent meditation, body scan, Progressive Muscle Relaxation, two dream journeys and sounds</dd>
-  <dt>Extras</dt><dd>An info sheet for every exercise, a breath journal with a weekly goal (optionally with mood and a note), a sound journal, home screen widgets, light and dark, blue or pink</dd>
+  <dt>Extras</dt><dd>An info sheet for every exercise, a breath journal with a weekly goal (optionally with mood and a note), a sound journal, your heart in the circle with your watch (from version 1.20), home screen widgets, light and dark, blue or pink</dd>
   <dt>Without</dt><dd>Account, ads and pressure. Works offline.</dd>
   <dt>By</dt><dd>Ole Appworks</dd>
 </dl>
@@ -317,6 +342,10 @@ footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-
 <details>
   <summary>What is the sound journal?</summary>
   <p>Every day with an exercise becomes a piano note, every month its own piece of about 45 seconds. You find it in the breath journal, where you can listen, show it as a film or invite someone to a duet. It is made on your phone.</p>
+</details>
+<details>
+  <summary>Can I connect my watch?</summary>
+  <p>Yes, from version 1.20. It works with watches, bands and chest straps that share your heart rate over Bluetooth. You see the light in the breathing exercises. Turn on heart rate sharing on your watch first, then tap “Connect a watch” in the Atemkreis settings. Samsung watches still need an additional app for this at the moment. Your pulse stays on your phone.</p>
 </details>
 <details>
   <summary>Does the app keep going with the screen locked?</summary>

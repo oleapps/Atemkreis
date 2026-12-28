@@ -61,6 +61,13 @@ main { min-height: 100vh; min-height: 100svh; display: flex; justify-content: ce
 .neben { display: block; width: 100%; min-height: 48px; margin-top: 6px; border-radius: 99px; color: var(--ac); font-weight: 600; font-size: 16px; }
 #app { text-align: center; font-size: 14px; color: var(--mu); margin-top: 8px; }
 #app a { color: var(--ac); font-weight: 600; text-decoration: none; display: inline-block; padding: 4px 2px; }
+/* Auf großen Bildschirmen etwas größer (28.12.2026). */
+@media (min-width: 700px) and (min-height: 900px) {
+  .s { --h: 890px; width: 440px; }
+  #feld { width: 488px; }
+  #an h1 { font-size: 32px; }
+  #an h1.hinweis { font-size: 22px; }
+}
 @media (prefers-reduced-motion: reduce) { .s { animation: none; } }
 </style>
 </head>

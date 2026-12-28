@@ -26,16 +26,15 @@
   tests/core/teilen.test.ts und folgeTeilen.test.ts).
 -->
 <style>
-  :root { --bg: #F4F1EC; --text: #1E2A33; --muted: #5B6670; --accent: #2C6288; --on-accent: #FFFFFF; --linie: rgba(30, 42, 51, .14); }
+  :root { --bg: #F4F1EC; --text: #1E2A33; --muted: #5B6670; --accent: #2C6288; --on-accent: #FFFFFF; --kern: #688DA6; --linie: rgba(30, 42, 51, .14); }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121A20; --text: #E8ECEF; --muted: #A5B0B8; --accent: #7FA8C4; --on-accent: #0E161C; --linie: rgba(232, 236, 239, .16); }
+    :root { --bg: #121A20; --text: #E8ECEF; --muted: #A5B0B8; --accent: #7FA8C4; --on-accent: #0E161C; --kern: #3E6683; --linie: rgba(232, 236, 239, .16); }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 480px; margin: 0 auto; padding: 48px 20px; text-align: center; }
-  .kreis { width: 96px; height: 96px; margin: 0 auto 28px; border-radius: 50%;
-           border: 6px solid var(--accent); }
+  .kreis { display: block; width: 104px; height: 104px; margin: 0 auto 24px; }
   h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
   .name { font-size: 26px; font-weight: 700; margin: 0 0 32px; overflow-wrap: anywhere; }
   .mitFolge .name { margin-bottom: 20px; }
@@ -52,11 +51,19 @@
   a.neben { border: 2px solid var(--accent); color: var(--accent); }
   p.leise { color: var(--muted); font-size: 15px; margin-top: 28px; }
   p.hinweis { color: var(--muted); font-size: 14px; margin: -4px 0 18px; }
+  /* Auf Laptop, Tablet und aufgeklapptem Falthandy steht alles in der Mitte (28.12.2026). */
+  @media (min-width: 600px) and (min-height: 600px) {
+    body { min-height: 100vh; display: flex; align-items: center; }
+    main { width: 100%; padding: 24px 20px; }
+  }
 </style>
 </head>
 <body>
 <main id="seite">
-  <div class="kreis" aria-hidden="true"></div>
+  <svg class="kreis" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="84" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="477.9 49.9" transform="rotate(-73 100 100)"/>
+    <circle cx="100" cy="100" r="44" fill="var(--kern)"/>
+  </svg>
   <h1 id="titel">Dir wurde etwas aus Atemkreis geschickt</h1>
   <p class="name" id="name"></p>
   <ol id="schritte" hidden></ol>
@@ -72,8 +79,8 @@
   var PLAY = 'https://play.google.com/store/apps/details?id=de.ole.breathing';
   var deutsch = (navigator.language || '').toLowerCase().indexOf('de') === 0;
   var T = deutsch
-    ? { titel: 'Dir wurde eine Atemübung geschickt:', empfohlen: 'Dir wurde eine Übung empfohlen:', folgeVorlage: 'Dir wurde eine Übungsfolge empfohlen:', folge: 'Dir wurde eine Übungsfolge geschickt:', ohne: 'Dir wurde etwas aus Atemkreis geschickt', gesamt: 'zusammen etwa {minutes} Min', mindestens: 'zusammen mindestens etwa {minutes} Min', neu: 'Neue Übung', danach: 'Nach dem Installieren einfach noch einmal auf den Link tippen.', android: 'Atemkreis gibt es zurzeit nur für Android.', oeffnen: 'In Atemkreis öffnen', store: 'Atemkreis im Play Store', hinweis: 'Öffnet sich Atemkreis mit einer Fehlermeldung? Dann aktualisiere die App im Play Store.', leise: 'Atemkreis: Atemübungen, Meditation, PMR und Bodyscan. Ohne Konto, ohne Werbung, offline.' }
-    : { titel: 'Someone sent you a breathing exercise:', empfohlen: 'Someone recommended an exercise:', folgeVorlage: 'Someone recommended a sequence of exercises:', folge: 'Someone sent you a sequence of exercises:', ohne: 'Someone sent you something from Atemkreis', gesamt: 'about {minutes} min in total', mindestens: 'at least about {minutes} min in total', neu: 'New exercise', danach: 'After installing, just tap the link again.', android: 'Atemkreis is currently available for Android only.', oeffnen: 'Open in Atemkreis', store: 'Get Atemkreis on Google Play', hinweis: 'Does Atemkreis open with an error? Update the app in the Play Store.', leise: 'Atemkreis: breathing exercises, meditation, PMR and body scan. No account, no ads, offline.' };
+    ? { titel: 'Dir wurde eine Atemübung geschickt:', empfohlen: 'Dir wurde eine Übung empfohlen:', folgeVorlage: 'Dir wurde eine Übungsfolge empfohlen:', folge: 'Dir wurde eine Übungsfolge geschickt:', ohne: 'Dir wurde etwas aus Atemkreis geschickt', gesamt: 'zusammen etwa {minutes} Min', mindestens: 'zusammen mindestens etwa {minutes} Min', neu: 'Neue Übung', danach: 'Nach dem Installieren einfach noch einmal auf den Link tippen.', android: 'Atemkreis gibt es zurzeit nur für Android.', rechner: 'Auf deinem Android-Handy öffnet der Link direkt die App, sobald sie installiert ist.', oeffnen: 'In Atemkreis öffnen', store: 'Atemkreis im Play Store', hinweis: 'Öffnet sich Atemkreis mit einer Fehlermeldung? Dann aktualisiere die App im Play Store.', leise: 'Atemkreis: Atemübungen, Meditation, PMR und Bodyscan. Ohne Konto, ohne Werbung, offline.' }
+    : { titel: 'Someone sent you a breathing exercise:', empfohlen: 'Someone recommended an exercise:', folgeVorlage: 'Someone recommended a sequence of exercises:', folge: 'Someone sent you a sequence of exercises:', ohne: 'Someone sent you something from Atemkreis', gesamt: 'about {minutes} min in total', mindestens: 'at least about {minutes} min in total', neu: 'New exercise', danach: 'After installing, just tap the link again.', android: 'Atemkreis is currently available for Android only.', rechner: 'On your Android phone, the link opens right in the app once it is installed.', oeffnen: 'Open in Atemkreis', store: 'Get Atemkreis on Google Play', hinweis: 'Does Atemkreis open with an error? Update the app in the Play Store.', leise: 'Atemkreis: breathing exercises, meditation, PMR and body scan. No account, no ads, offline.' };
   document.documentElement.lang = deutsch ? 'de' : 'en';
 
   // Namen in der Sprache des Lesers, an derselben Stelle wie in der App
@@ -230,11 +237,13 @@
   }
 
   // Nach dem Installieren kommt die Übung nicht von selbst; auf dem iPhone
-  // gibt es Atemkreis nicht.
-  var iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  // gibt es Atemkreis nicht (ein iPad nennt sich „Macintosh“, hat aber einen
+  // Berührungsbildschirm); am Computer hilft nur der Weg zum Handy.
+  var iphone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(navigator.userAgent);
   if (iphone || m) {
     var danach = document.getElementById('danach');
-    danach.textContent = iphone ? T.android : T.danach;
+    danach.textContent = iphone ? T.android : android ? T.danach : T.rechner;
     danach.hidden = false;
   }
 
@@ -242,7 +251,7 @@
   // das Schema der App, sonst den Play Store. Gebaut hier, lokal.
   var oeffnen = document.getElementById('oeffnen');
   oeffnen.textContent = T.oeffnen;
-  if (m && /android/i.test(navigator.userAgent)) {
+  if (m && android) {
     oeffnen.href = 'intent://teilen/' + m[1] + '.' + m[2] +
       '#Intent;scheme=atemraum;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
     // Fassungen vor dem Teilen kennen `atemraum://teilen/…` nicht und zeigen

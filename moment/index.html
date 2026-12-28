@@ -90,6 +90,18 @@ textarea::placeholder, input::placeholder { color: var(--mu); font-weight: 400; 
 .vor { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .vor button { min-height: 44px; padding: 0 15px; border-radius: 99px; background: var(--rb); color: var(--ac); font-weight: 600; font-size: 14.5px; }
 #link { font-size: 15px; font-weight: 400; margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--bd); border-radius: 14px; background: var(--sf); }
+/* Laptop, Tablet, aufgeklapptes Falthandy: nichts muss gerollt werden (28.12.2026). */
+@media (min-width: 600px) {
+  #nehmen { padding-top: clamp(4px, calc((var(--h) - 680px) / 2), 60px); }
+  #feld { width: min(376px, max(270px, calc(var(--h) - 340px))); }
+}
+/* Auf großen Bildschirmen etwas größer (28.12.2026). */
+@media (min-width: 700px) and (min-height: 900px) {
+  .s { --h: 890px; width: 440px; }
+  #feld { width: 488px; }
+  #an h1, #an p { font-size: 32px; }
+  #an .hinweis { font-size: 22px; }
+}
 @media (prefers-reduced-motion: reduce) { .s, #ende { animation: none; } }
 </style>
 </head>
