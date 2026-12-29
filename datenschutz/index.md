@@ -1,6 +1,6 @@
 # Datenschutzerklärung für Atemkreis
 
-Stand: 28. Dezember 2026
+Stand: 29. Dezember 2026
 
 **Kurz gesagt:** Atemkreis sammelt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse und keine Verbindung zu einem Server.
 
@@ -14,7 +14,7 @@ Beim Benutzen der App entstehen auf deinem Telefon diese Dinge:
 * **Deine Flaschenpost**, falls du eine schreibst — deine Worte (höchstens 140 Zeichen), wann du sie geschrieben hast und wann sie wieder auftaucht.
 * **Dein Atemtagebuch** — je Übung: Zeitpunkt, Dauer, Anzahl der Atemzüge, die längste gehaltene Phase, welche Routine es war und ob du sie zu Ende gebracht oder abgebrochen hast. Wenn du „Gefühl festhalten“ einschaltest (ab Werk aus), kommen je Übung deine Einschätzung („Nicht so gut“, „Geht so“ oder „Gut“) und, falls du eine schreibst, eine kurze Notiz von höchstens 280 Zeichen dazu.
 * **Bewertungsanfragen** — die Zeitpunkte, zu denen die App dich um eine Bewertung gebeten hat (höchstens zwei), damit sie nicht öfter fragt.
-* **Deine Uhr**, falls du eine verbindest (ab Version 1.20) — ihr Name, ihre Bluetooth-Kennung, ob sie gekoppelt sein muss und ob „Herz im Kreis“ eingeschaltet ist. Dein Puls wird nicht gespeichert.
+* **Deine Uhr**, falls du eine verbindest (ab Version 1.20) — ihr Name, ihre Bluetooth-Kennung, welche Art von Uhr es ist, ob sie gekoppelt sein muss und ob „Herz im Kreis“ und „Galaxie nach der Übung“ eingeschaltet sind. Dein Puls wird nicht gespeichert.
 
 ## Wo diese Daten liegen
 
@@ -22,13 +22,22 @@ Ausschließlich auf deinem Telefon, im privaten Speicherbereich der App. Sie wer
 
 ## Deine Uhr und dein Puls
 
-Ab Version 1.20 kannst du eine Uhr, ein Armband oder einen Brustgurt verbinden. Dann leuchtet der Atemkreis in deinem Herzschlag. Das ist freiwillig und ab Werk aus.
+Ab Version 1.20 kannst du eine Uhr, ein Armband oder einen Brustgurt verbinden. Dann leuchtet der Atemkreis in deinem Herzschlag. Wenn du magst, wird aus deinen Herzschlägen nach der Übung eine kleine Galaxie, und dein Herz spielt leise Klaviertöne. Das alles ist freiwillig, und ohne verbundene Uhr passiert davon nichts.
 
-* Dein Puls kommt per Bluetooth direkt von deiner Uhr auf dein Telefon, nur während einer Übung, in der das Licht vorkommt, und solange du die Zeile „Uhr und Herz“ in den Einstellungen offen hast.
-* Die App macht daraus nur das Licht im Kreis. Der Puls wird nicht gespeichert, nicht als Zahl gezeigt, nicht ausgewertet und nicht weitergegeben.
+* Dein Puls kommt per Bluetooth direkt von deiner Uhr auf dein Telefon, nur während einer Übung und kurz danach, in der Ansicht „Sternbild“ im Klangtagebuch und solange du die Zeile „Uhr und Herz“ in den Einstellungen offen hast.
+* Die App macht daraus nur Licht, Bilder und Töne. Für die Galaxie behält sie die Herzschläge einer Übung im Arbeitsspeicher, bis du die Fertig-Seite verlässt. Danach sind sie weg. Der Puls wird nicht dauerhaft gespeichert, nicht als Zahl gezeigt, nicht bewertet und nicht weitergegeben.
 * Mit „Trennen“ in den Einstellungen vergisst die App deine Uhr. Hat Android die Uhr beim Verbinden gekoppelt, kannst du diese Kopplung in den Bluetooth-Einstellungen deines Telefons entfernen.
 
 Was deine Uhr selbst speichert, regelt ihr Hersteller.
+
+### Atemkreis auf der Uhr
+
+Für Uhren mit Wear OS gibt es Atemkreis auch auf der Uhr. Sie geht mit, wenn du am Telefon eine Übung startest.
+
+* Wenn du es erlaubst, misst sie deinen Puls, solange das Telefon ihn für eine Übung, das Bild danach, das „Sternbild“ oder die Zeile „Uhr und Herz“ braucht, und schickt ihn per Bluetooth direkt an dein Telefon. Ohne diese Erlaubnis führt sie dich genauso, nur ohne dein Herz.
+* Vom Telefon bekommt sie den Ablauf der Übung und am Ende das Bild deines Monats.
+* Auf der Uhr gespeichert werden nur die Stärke der Vibration und ob sie schon einmal mit deinem Telefon verbunden war. Puls, Übungen und Bilder werden dort nicht gespeichert.
+* Auch die Uhr hat keinen Internetzugriff. Sie fragt nach dem Zugriff auf Geräte in der Nähe (Bluetooth), den Herzfrequenzsensor und Benachrichtigungen (für die Anzeige während einer Übung).
 
 ## Bewertung bei Google Play
 
@@ -51,7 +60,7 @@ Wenn du die App deinstallierst, werden alle Daten mit entfernt. Das Atemtagebuch
 Die App fordert diese Berechtigungen an:
 
 * **Audioeinstellungen ändern** — damit die Ansagen auch dann hörbar sind, wenn der Klingelschalter auf lautlos steht.
-* **Vibration** — für die tastbare Führung an den Phasenwechseln.
+* **Vibration** — für die tastbare Führung durch die Übung.
 * **Wiedergabe im Vordergrund und Wachhalten** — damit eine Übung bei gesperrtem Bildschirm weiterläuft. Android zeigt dabei eine Benachrichtigung mit Pause-Knopf.
 * **Benachrichtigungen** — für die Erinnerungen deiner Momente und die Anzeige während einer laufenden Übung.
 * **Start nach dem Einschalten** — damit deine Momente nach einem Neustart des Telefons wieder eingeplant werden.
